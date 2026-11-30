@@ -14,6 +14,7 @@
 #include "GameObjects.h"
 #include "OutputInterface.h"
 #include <cmath>
+#include <string>
 
 class SDLOutput : public OutputInterface {
     private:
@@ -56,6 +57,31 @@ class SDLOutput : public OutputInterface {
          * postcondition: Existing hexagon is edited to be filled with color
         */
         void fillHexagon(color color, point pos, int radius);
+        /*
+         * description:
+         * return:
+         * precondition:
+         * postcondition:
+         *
+         */
+        void drawWord(color col, point startPos, int size, std::string word);
+        /*
+         * description:
+         * return:
+         * precondition:
+         * postcondition:
+         *
+         */
+        void drawLetter(const color& col, point pos, int size, char ch);
+        /*
+         * description: clears text with hardcoded coordinates with
+         * background color.
+         * return: void
+         * precondition:
+         * postcondition:
+         *
+         */
+        void clearText();
     public:
         /*
          * description:

@@ -17,9 +17,9 @@ bool SDLInput::getMove(Move& move) {
         size_t size = wm->BOARD_SIZE;
         point click = wm->getMouseClick();
         row = (-SQRT_3*wm->HEIGHT - wm->WIDTH + 2 * click.x + 2 * SQRT_3 * click.y) /
-            (6 * wm->CELL_RADIUS) + (size-1)/2 + 0.5;
+            (6.0 * wm->CELL_RADIUS) + (size-1.0)/2 + 0.5;
         col = (-SQRT_3*wm->HEIGHT + wm->WIDTH - 2 * click.x + 2 * SQRT_3 * click.y) /
-            (6 * wm->CELL_RADIUS) + (size-1)/2 + 0.5;
+            (6.0 * wm->CELL_RADIUS) + (size-1.0)/2 + 0.5;
 
         move.c.col = col;
         move.c.row = row;

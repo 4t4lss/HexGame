@@ -9,11 +9,348 @@
  */
 #include "SDLOutput.h"
 
+struct pointPair {
+
+    point p1, p2;
+    pointPair(point p1, point p2) {
+        this->p1 = p1;
+        this->p2 = p2;
+    }
+
+};
+
+
+struct charPlotter {
+    char ch;
+    std::vector<pointPair> points;
+
+    charPlotter(const char ch) {
+        this->ch = tolower(ch);
+        switch (this->ch) {
+            case 'a':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0))
+                };
+                break;
+            case 'b':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(0,-1), point(0,1)),
+                    pointPair(point(0,0), point(1,0)),
+                };
+                break;
+            case 'c':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                };
+                break;
+            case 'd':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(0,-1), point(0,1)),
+                };
+                break;
+            case 'e':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0)),
+                };
+                break;
+            case 'f':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,0), point(1,0)),
+                };
+                break;
+            case 'g':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(1,1), point(1,0)),
+                    pointPair(point(0,0), point(1,0)),
+                };
+                break;
+            case 'h':
+                this->points = {
+                    pointPair(point(-1,1), point(-1,-1)),
+                    pointPair(point(1,1), point(1,-1)),
+                    pointPair(point(-1,0), point(1,0)),
+                };
+                break;
+            case 'i':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(0,1), point(0,-1)),
+                    pointPair(point(-1,1), point(1,1)),
+                };
+                break;
+            case 'j':
+                this->points = {
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,1), point(-1,0)),
+                };
+                break;
+            case 'k':
+                this->points = {
+                    pointPair(point(-1,1), point(-1,-1)),
+                    pointPair(point(-1,0), point(0,0)),
+                    pointPair(point(0,0), point(1,-1)),
+                    pointPair(point(0,0), point(1,1)),
+                };
+                break;
+            case 'l':
+                this->points = {
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                };
+                break;
+            case 'm':
+                this->points = {
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,-1), point(0,0)),
+                    pointPair(point(0,0), point(1,-1)),
+                    pointPair(point(1,-1), point(1,1)),
+                };
+                break;
+            case 'n':
+                this->points = {
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,-1), point(1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                };
+                break;
+            case 'o':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                };
+                break;
+            case 'p':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(1,-1), point(1,0)),
+                    pointPair(point(-1,0), point(1,0))
+                };
+                break;
+            case 'q':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(0,0), point(1,1)),
+                };
+                break;
+            case 'r':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(1,-1), point(1,0)),
+                    pointPair(point(-1,0), point(1,0)),
+                    pointPair(point(0,0), point(1,1)),
+                };
+                break;
+            case 's':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,0)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0)),
+                    pointPair(point(1,0), point(1,1)),
+                };
+                break;
+            case 't':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(0,1), point(0,-1)),
+                };
+                break;
+            case 'u':
+                this->points = {
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,1), point(-1,-1)),
+                };
+                break;
+            case 'v':
+                this->points = {
+                    pointPair(point(-1,-1), point(0,1)),
+                    pointPair(point(1,-1), point(0,1)),
+                };
+                break;
+            case 'w':
+                this->points = {
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(0,0)),
+                    pointPair(point(1,1), point(0,0)),
+                    pointPair(point(1,-1), point(1,1)),
+                };
+                break;
+            case 'x':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,-1)),
+                };
+                break;
+            case 'y':
+                this->points = {
+                    pointPair(point(-1,-1), point(0,0)),
+                    pointPair(point(-1,1), point(1,-1)),
+                };
+                break;
+            case 'z':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,1), point(1,-1)),
+                    pointPair(point(-1,1), point(1,1)),
+                };
+                break;
+            case ' ':
+                this->points = {};
+                break;
+            case '0':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,-1)),
+                };
+                break;
+            case '1':
+                this->points = {
+                    pointPair(point(0,-1), point(-1,0)),
+                    pointPair(point(0,1), point(0,-1)),
+                };
+                break;
+            case '2':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(1,-1), point(1,0)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0)),
+                    pointPair(point(-1,0), point(-1,1)),
+                };
+                break;
+            case '3':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(0,0), point(1,0)),
+                };
+                break;
+            case '4':
+                this->points = {
+                    pointPair(point(-1,0), point(-1,-1)),
+                    pointPair(point(1,1), point(1,-1)),
+                    pointPair(point(-1,0), point(1,0)),
+                };
+                break;
+            case '5':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,0)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(-1,0), point(0,0)),
+                    pointPair(point(0,0), point(1,1)),
+                };
+                break;
+            case '6':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(-1,1), point(1,1)),
+                    pointPair(point(1,1), point(1,0)),
+                    pointPair(point(-1,0), point(1,0)),
+                };
+                break;
+
+            case '7':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,1), point(1,-1)),
+                };
+                break;
+            case '8':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0)),
+                    pointPair(point(-1,1), point(1,1))
+                };
+                break;
+            case '9':
+                this->points = {
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(-1,-1), point(-1,0)),
+                    pointPair(point(1,-1), point(1,1)),
+                    pointPair(point(-1,0), point(1,0))
+                };
+                break;
+            case '=':
+                this->points = {
+                    pointPair(point(-1,0), point(1,0)),
+                    pointPair(point(-1,1), point(1,1))
+                };
+                break;
+            case '!':
+                this->points = {
+                    pointPair(point(0,-1), point(0,0)),
+                    pointPair(point(0,1), point(0,1))
+                };
+                break;
+            case '.':
+                this->points = {
+                    pointPair(point(0,1), point(0,1))
+                };
+                break;
+            case ':':
+                this->points = {
+                    pointPair(point(0,1), point(0,1)),
+                    pointPair(point(0,-1), point(0,-1))
+                };
+                break;
+            default:
+                this->points = {pointPair(point(-1,1), point(1,1))};
+                break;
+        }
+    }
+};
+
+
 bool operator==(const color& lhs, const color& rhs) {
     return lhs.R == rhs.R &&
         lhs.G == rhs.G &&
         lhs.B == rhs.B; 
 }
+
+void SDLOutput::clearText() {
+    for (size_t y = 10; y < 50; ++y) {
+        for (size_t x = 10; x < 270; ++x) {
+            wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+        }
+    }
+}
+
 
 void SDLOutput::drawLine(point pos1, point pos2, color lineColor, int size) {
     int dx = abs(pos2.x - pos1.x);
@@ -59,6 +396,30 @@ void SDLOutput::drawLine(point pos1, point pos2, color lineColor, int size) {
             }
         }
     };
+
+}
+
+
+
+void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
+
+    charPlotter chP(ch);
+    for (size_t i = 0; i < chP.points.size(); ++i) {
+        point pos1(pos.x + (chP.points[i].p1.x * size), pos.y + (chP.points[i].p1.y * size));
+        point pos2(pos.x + (chP.points[i].p2.x * size), pos.y + (chP.points[i].p2.y * size));
+        drawLine(pos1, pos2, col, 3);
+    }
+
+}
+
+
+void SDLOutput::drawWord(color col, point startPos, int size, std::string word) {
+
+    const int spacing = 8;
+    for (size_t i = 0; word[i] != '\0'; ++i) {
+        point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
+        drawLetter(col, currPos, size, word[i]);
+    }
 
 }
 
@@ -118,6 +479,30 @@ SDLOutput::~SDLOutput(){
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     if(lastMove.valid) {
+        clearText();
+        color currCol;
+        std::string plrWord;
+        if (gl.getCurrentPlayer() == 1) {
+            currCol = wm->PLAYER1_COLOR;
+            plrWord = "Player: 1";
+        }
+        else if (gl.getCurrentPlayer() == 2) {
+            currCol = wm->PLAYER2_COLOR;
+            plrWord = "Player: 2";
+        }
+        else {
+            currCol = wm->NOPLAYER_COLOR;
+        }
+
+        if (gl.getWinner() == 1) {
+            plrWord = "Player 1 WINS!";
+            currCol = wm->PLAYER1_COLOR;
+        }
+        else if (gl.getWinner() == 2) {
+            plrWord = "Player 2 WINS!";
+            currCol = wm->PLAYER2_COLOR;
+        }
+        drawWord(currCol, point(30,30), 10, plrWord);
         int radius = wm->CELL_RADIUS;
         int size = gl.getBoardSize();
         for (int c = 0; c < size; ++c) {
