@@ -504,7 +504,7 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
-void SDLOutput::outputMainMenu() {
+void SDLOutput::mainMenu() {
     outputMenuHeader();
 }
 
@@ -522,7 +522,7 @@ void SDLOutput::outputMenuHeader(){
     drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
 }
 
-void SDLOutput::outputHexBoard(const GameLogic& gl, const Move& lastMove){
+void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;

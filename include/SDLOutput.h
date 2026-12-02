@@ -115,7 +115,7 @@ class SDLOutput : public OutputInterface {
          * postcondition:                                                   
         */
         ~SDLOutput();
-        void outputMainMenu();
+        void mainMenu();
         void outputPauseMenu();
         void outputHelpMenu();
         void outputMenuHeader();
@@ -125,7 +125,7 @@ class SDLOutput : public OutputInterface {
          * precondition:
          * postcondition:                                                   
         */
-        void outputHexBoard(const GameLogic& gl, const Move& lastValidMove);
+        void output(const GameLogic& gl, const Move& lastValidMove);
 };
 
 #endif
