@@ -8,6 +8,7 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
+#include <sstream>
 
 struct pointPair {
 
@@ -478,6 +479,10 @@ SDLOutput::~SDLOutput(){
 }
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
+    std::stringstream timerSS;
+    timerSS << "Timer: ";
+    timerSS << 0;
+
     if(lastMove.valid) {
         clearText();
         color currCol;
@@ -512,6 +517,8 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
             }
         }
     }
+    
+    drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
     wm->update();
     wm->Sleep(wm->MSPF);
 
