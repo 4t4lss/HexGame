@@ -44,6 +44,7 @@ int main(int argc, char* argv[]) {
     InputInterface* input;
     OutputInterface* output;
     WindowManager* wm = nullptr;
+    int msPerMove = 0;
     if(argc > 1) {
         input = new TestInput();
         output = new TestOutput(std::cout);
@@ -52,9 +53,10 @@ int main(int argc, char* argv[]) {
         wm = new WindowManager();
         input = new SDLInput(wm);
         output = new SDLOutput(wm);
+        msPerMove = 10000;
     }
 
-    GameLogic game(input->getBoardSize());
+    GameLogic game(input->getBoardSize(),msPerMove);
 
     Move move;
     bool moveExists;
@@ -72,6 +74,11 @@ int main(int argc, char* argv[]) {
                 game.nextTurn();
             }
         }
+        if(game.decreaseTimer(wm->MSPF)) {
+            game.nextTurn();
+        }
+
+        //std::cout << game.getTimer() << std::endl;
 
         //Output
         output->output(game, move);
