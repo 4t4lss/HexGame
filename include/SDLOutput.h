@@ -116,6 +116,9 @@ class SDLOutput : public OutputInterface {
         */
         ~SDLOutput();
         void outputMainMenu();
+        void outputPauseMenu();
+        void outputHelpMenu();
+        void outputMenuHeader();
         /*
          * description:
          * return: 
