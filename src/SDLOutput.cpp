@@ -504,14 +504,13 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
-void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
-    
-    if (gl.getMenu() == 0) {
-        drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
-        drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
-        drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
-    }
-    else if (gl.getMenu() == 1) {
+void SDLOutput::outputMainMenu() {
+    drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
+    drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
+    drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
+}
+
+void SDLOutput::outputHexBoard(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;
@@ -557,7 +556,6 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
-    }
     
     wm->update();
     wm->Sleep(wm->MSPF);

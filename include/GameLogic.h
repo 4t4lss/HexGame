@@ -16,7 +16,6 @@ class GameLogic {
         std::vector<Move> validMoveHistory;
         int timer;
         int msPerMove;
-        short menu; // 0 = main menu, 1 = hex board(main gameplay), 2 = help screen
 
         /*
          * description: Enqueues all unvisited neighbors of the center cell
