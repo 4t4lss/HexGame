@@ -70,7 +70,7 @@ class SDLOutput : public OutputInterface {
          * postcondition: The string is written onto the screen's memory
          *
          */
-        void drawWord(color col, point startPos, int size, std::string word);
+        void drawWord(color col, point startPos, int size, std::string word, bool centered = false);
         /*
          * description: Utilizes charPlotter struct and draws lines between
          *              pointPairs.

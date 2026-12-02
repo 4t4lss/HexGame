@@ -88,8 +88,11 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 }
 
 
-void SDLOutput::drawWord(color col, point startPos, int size, std::string word) {
+void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered) {
     const int spacing = 8;
+    if(centered) {
+        startPos.x = startPos.x - size * word.length()/2;
+    }
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
         for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
