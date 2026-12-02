@@ -39,6 +39,13 @@ class SDLOutput : public OutputInterface {
         */
         void drawLine(point pos1, point pos2, color color, int size);
 
+        /*
+         * description:
+         * return:
+         * precondition:
+         * postcondition:
+         *
+         */
         void drawBoard();
 
         /*
@@ -64,10 +71,12 @@ class SDLOutput : public OutputInterface {
         */
         void fillHexagon(color color, point pos, int radius);
         /*
-         * description:
-         * return:
-         * precondition:
-         * postcondition:
+         * description: Takes in a string and displays it on the screen with
+         *              the specified parameters color, position of the first
+         *              letter, and font size. Uses the drawLetter() function.
+         * return: void
+         * precondition: There is an existing plotter object
+         * postcondition: The string is written onto the screen's memory
          *
          */
         void drawWord(color col, point startPos, int size, std::string word);
