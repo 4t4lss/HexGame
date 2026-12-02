@@ -66,15 +66,9 @@ bool GameLogic::detectWin(const Player p) {
     return win;
 }
 
-GameLogic::GameLogic(size_t boardSize, int timePerMove):
-    boardSize{boardSize},
-    currentPlayer{PLAYER1},
-    turnNumber{1},
-    msPerMove{timePerMove},
-    timer{timePerMove}
-{
-    winner = NONE;
-}
+GameLogic::GameLogic(int timePerMove):
+    msPerMove{timePerMove}
+{}
 
 bool GameLogic::validateMove(Move& mov) {
     //Check if out of bounds
@@ -132,6 +126,16 @@ bool GameLogic::decreaseTimer(int MS) {
         timer -= MS;
     }
     return msPerMove > 0 && timer <= 0;
+}
+
+void GameLogic::newGame(size_t newSize) {
+    validMoveHistory.clear();
+    board.clear();
+    boardSize = newSize;
+    currentPlayer = PLAYER1;
+    turnNumber = 1;
+    timer = msPerMove;
+    winner = NONE;
 }
 
 void GameLogic::nextTurn() {

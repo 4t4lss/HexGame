@@ -39,8 +39,13 @@
  * the row, and the column of a move.
  */
 
+bool testMode;
+
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm);
+void mainMenu(InputInterface* input, OutputInterface* output, WindowManager* wm);
+
 int main(int argc, char* argv[]) {
-	//Data Abstraction
+    //Data Abstraction
     InputInterface* input;
     OutputInterface* output;
     WindowManager* wm = nullptr;
@@ -48,43 +53,56 @@ int main(int argc, char* argv[]) {
     if(argc > 1) {
         input = new TestInput();
         output = new TestOutput(std::cout);
+        testMode = true;
     }
     else {
         wm = new WindowManager();
         input = new SDLInput(wm);
         output = new SDLOutput(wm);
         msPerMove = 10000;
+        testMode = false;
     }
 
-    GameLogic game(input->getBoardSize(),msPerMove);
+    GameLogic game(msPerMove);
 
-    Move move;
-    bool moveExists;
-    while(input->isRunning()) {
-        //User Input
-        moveExists = input->getMove(move);
-        if(moveExists) {
-            if(argc == 1){
-                move.p = game.getCurrentPlayer();
-            }
-            
-            //Data Processing
-            if(game.validateMove(move)) {
-                game.writeMove(move);
-                game.nextTurn();
-            }
-        }
-        if(game.decreaseTimer(wm->MSPF)) {
-            game.nextTurn();
-        }
+    game.newGame(input->getBoardSize());
+    if(!testMode) static_cast<SDLOutput*>(output)->outputHexBoard(game);
 
-        //std::cout << game.getTimer() << std::endl;
-
-        //Output
-        output->output(game, move);
+    while(input->isRunning()) { //While the window is open
+        hexGame(input,output,game,wm);
     }
 
     delete input;
     delete output;
+    delete wm;
     return 0;
+}
+
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm) {
+    //User Input
+    Move move;
+    bool moveExists = input->getMove(move);
+    if(moveExists) {
+        if(!testMode){
+            move.p = game.getCurrentPlayer();
+        }
+
+        //Data Processing
+        if(game.validateMove(move)) {
+            game.writeMove(move);
+            game.nextTurn();
+        }
+    }
+    if(game.decreaseTimer(wm->MSPF)) {
+        game.nextTurn();
+    }
+
+    //std::cout << game.getTimer() << std::endl;
+
+    //Output
+    output->output(game, move);
+}
+
+void mainMenu(InputInterface* input, SDLOutput* output, WindowManager* wm) {
+    output->mainMenu();
 }

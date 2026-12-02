@@ -18,7 +18,12 @@
 #define SQRT_3 1.73205080757
 #define PI 3.1415926535
 
+enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN, PAUSE_MENU, RESULTS_SCREEN};
+
 class WindowManager : public SDL_Plotter {
+    private:
+        Scene currentScene;
+
     public:
         const size_t FPS = 30;
         const size_t MSPF = 1000/FPS;

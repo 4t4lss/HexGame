@@ -11,7 +11,9 @@
 #include "WindowManager.h"
 
 WindowManager::WindowManager() : 
-    SDL_Plotter(HEIGHT, WIDTH, false) {
+    SDL_Plotter(HEIGHT, WIDTH, false),
+    currentScene(MAIN_MENU)
+{
         setQuit(false);
 }
 
