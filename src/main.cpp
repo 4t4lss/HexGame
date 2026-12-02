@@ -42,7 +42,7 @@
 bool testMode;
 
 void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm);
-void mainMenu(InputInterface* input, OutputInterface* output, WindowManager* wm);
+void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 
 int main(int argc, char* argv[]) {
     //Data Abstraction
@@ -50,6 +50,7 @@ int main(int argc, char* argv[]) {
     OutputInterface* output;
     WindowManager* wm = nullptr;
     int msPerMove = 0;
+    SDLOutput* casted;
     if(argc > 1) {
         input = new TestInput();
         output = new TestOutput(std::cout);
@@ -61,15 +62,30 @@ int main(int argc, char* argv[]) {
         output = new SDLOutput(wm);
         msPerMove = 10000;
         testMode = false;
+        wm->changeScene(MAIN_MENU);
+        casted = dynamic_cast<SDLOutput*>(output);
     }
 
     GameLogic game(msPerMove);
 
-    game.newGame(input->getBoardSize());
-    if(!testMode) static_cast<SDLOutput*>(output)->outputHexBoard(game);
-
     while(input->isRunning()) { //While the window is open
-        hexGame(input,output,game,wm);
+        if(testMode) {
+            hexGame(input,output,game,wm);
+        }
+        else {
+            switch (wm->getScene()) {
+                case MAIN_MENU:
+                    mainMenu(input,casted,game,wm);
+                    break;
+                case HEX_BOARD:
+                    hexGame(input,output,game,wm);
+                    break;
+                case HELP_SCREEN:
+                case PAUSE_MENU:
+                case RESULTS_SCREEN:
+                    break;
+            }
+        }
     }
 
     delete input;
@@ -93,7 +109,7 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
             game.nextTurn();
         }
     }
-    if(game.decreaseTimer(wm->MSPF)) {
+    if(!testMode && game.decreaseTimer(wm->MSPF)) {
         game.nextTurn();
     }
 
@@ -103,6 +119,10 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
     output->output(game, move);
 }
 
-void mainMenu(InputInterface* input, SDLOutput* output, WindowManager* wm) {
+void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
     output->mainMenu();
+
+    game.newGame(input->getBoardSize());
+    output->outputHexBoard(game);
+    wm->changeScene(HEX_BOARD);
 }

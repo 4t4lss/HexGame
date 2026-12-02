@@ -45,6 +45,10 @@ class WindowManager : public SDL_Plotter {
         WindowManager();
 
         void newSize(size_t boardSize);
+
+        void changeScene(Scene s);
+        
+        Scene getScene() const;
 };
 
 #endif

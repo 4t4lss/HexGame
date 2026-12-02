@@ -181,6 +181,7 @@ SDLOutput::~SDLOutput(){
 
 void SDLOutput::mainMenu() {
     outputMenuHeader();
+    wm->update();
 }
 
 void SDLOutput::outputPauseMenu() {
