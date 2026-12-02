@@ -415,10 +415,14 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 
 
 void SDLOutput::drawWord(color col, point startPos, int size, std::string word) {
-
     const int spacing = 8;
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
+        for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
+            for (size_t x = currPos.x-size-3; x < currPos.x+size+3; ++x) {
+                wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+            }
+        }
         drawLetter(col, currPos, size, word[i]);
     }
 
@@ -485,7 +489,6 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     timerSS << "." << gl.getTimer()%1000;
 
     if(lastMove.valid) {
-        clearText();
         color currCol;
         std::string plrWord;
         if (gl.getCurrentPlayer() == 1) {
