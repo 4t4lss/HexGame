@@ -71,7 +71,8 @@ GameLogic::GameLogic(size_t boardSize, int timePerMove):
     currentPlayer{PLAYER1},
     turnNumber{1},
     msPerMove{timePerMove},
-    timer{timePerMove}
+    timer{timePerMove},
+    menu{0}
 {
     winner = NONE;
 }
@@ -176,4 +177,12 @@ size_t GameLogic::getGameStatus() const {
 
 int GameLogic::getTimer() const {
     return timer;
+}
+
+short GameLogic::getMenu() const {
+    return menu;
+}
+
+void GameLogic::changeMenu(short m) {
+    menu = m;
 }

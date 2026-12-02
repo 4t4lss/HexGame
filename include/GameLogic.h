@@ -16,6 +16,7 @@ class GameLogic {
         std::vector<Move> validMoveHistory;
         int timer;
         int msPerMove;
+        short menu; // 0 = main menu, 1 = hex board(main gameplay), 2 = help screen
 
         /*
          * description: Enqueues all unvisited neighbors of the center cell
@@ -62,6 +63,9 @@ class GameLogic {
         void writeMove(const Move& mov);
 
         bool decreaseTimer(int MS);
+
+        short getMenu() const;
+        void changeMenu(short m);
 
         /*
          * description: increments the turn counter and changes which player's

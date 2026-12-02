@@ -88,6 +88,9 @@ class SDLOutput : public OutputInterface {
          *
          */
         void clearText();
+
+        void makeBox(point pos, color col, color outlineColor, int l, int w, int outline);
+
     public:
         /*
          * description:

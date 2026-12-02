@@ -473,6 +473,29 @@ void SDLOutput::drawCell(int row, int col, int p) {
         drawHexagon(pos, wm->BORDER_COLOR, cellCol, wm->CELL_RADIUS);  
 }
 
+
+void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, int outline) {
+    for (int yVals = -w/2; yVals < w/2; ++yVals) {
+        for (int xVals = -l/2; xVals < l/2; ++xVals) {
+            if ((pos.x + xVals <= WINDOW_COLS) && (pos.y + yVals <= WINDOW_ROWS)) {
+                wm->plotPixel(pos.x + xVals, pos.y + yVals, col);
+            }
+        }
+    }
+
+    if (outline > 0) {
+        drawLine(point(pos.x-(l/2), pos.y-(w/2)), 
+                point(pos.x + (l/2), pos.y-(w/2)), outlineColor, outline);
+        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
+                point(pos.x - (l/2), pos.y-(w/2)), outlineColor, outline);
+        drawLine(point(pos.x+(l/2), pos.y-(w/2)), 
+                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
+        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
+                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
+    }
+
+}
+
 SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
     //IMPLEMENT ME
 }
@@ -482,6 +505,13 @@ SDLOutput::~SDLOutput(){
 }
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
+    
+    if (gl.getMenu() == 0) {
+        drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
+        drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
+        drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
+    }
+    else if (gl.getMenu() == 1) {
     std::stringstream timerSS;
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;
@@ -525,8 +555,10 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
             }
         }
     }
-    
+
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
+    }
+    
     wm->update();
     wm->Sleep(wm->MSPF);
 
