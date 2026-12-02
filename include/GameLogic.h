@@ -13,6 +13,8 @@ class GameLogic {
         size_t turnNumber;
         Player winner;
         std::vector<Move> validMoveHistory;
+        int timer;
+        int msPerMove;
 
         /*
          * description: Enqueues all unvisited neighbors of the center cell
@@ -39,7 +41,7 @@ class GameLogic {
          * precondition: none
          * postcondition: none.
         */
-        GameLogic(size_t boardSize);
+        GameLogic(size_t boardSize, int timePerMove = 0);
 
         /*
          * description: Returns whether a given Move is valid or not.
@@ -57,6 +59,8 @@ class GameLogic {
          *  updated if the game is won
         */
         void writeMove(const Move& mov);
+
+        bool decreaseTimer(int MS);
 
         /*
          * description: increments the turn counter and changes which player's
@@ -125,6 +129,8 @@ class GameLogic {
          * postcondition: none
         */
         size_t getGameStatus() const;
+
+        int getTimer() const;
 
 
 };
