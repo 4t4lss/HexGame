@@ -178,11 +178,3 @@ size_t GameLogic::getGameStatus() const {
 int GameLogic::getTimer() const {
     return timer;
 }
-
-short GameLogic::getMenu() const {
-    return menu;
-}
-
-void GameLogic::changeMenu(short m) {
-    menu = m;
-}

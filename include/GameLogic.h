@@ -63,9 +63,6 @@ class GameLogic {
 
         bool decreaseTimer(int MS);
 
-        short getMenu() const;
-        void changeMenu(short m);
-
         /*
          * description: increments the turn counter and changes which player's
          *  turn it is.
