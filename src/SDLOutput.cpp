@@ -486,10 +486,9 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;
     timerSS << "." << std::setw(1) << (gl.getTimer()+50)%1000/100;
-
-    if(lastMove.valid) {
-        color currCol;
-        std::string plrWord;
+    color currCol;
+    std::string plrWord;
+    if(gl.getCurrentPlayer() != prevPlayer) {
         if (gl.getCurrentPlayer() == 1) {
             currCol = wm->PLAYER1_COLOR;
             plrWord = "Player: 1";
@@ -501,6 +500,12 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         else {
             currCol = wm->NOPLAYER_COLOR;
         }
+        prevPlayer = gl.getCurrentPlayer();
+        drawWord(currCol, point(30,30), 10, plrWord);
+    }
+    if(lastMove.valid) {
+        
+        prevPlayer = gl.getCurrentPlayer();
 
         if (gl.getWinner() == 1) {
             plrWord = "Player 1 WINS!";

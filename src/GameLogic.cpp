@@ -128,7 +128,7 @@ void GameLogic::writeMove(const Move& mov) {
 
 bool GameLogic::decreaseTimer(int MS) {
     //std::cout << timer << "/" << msPerMove << std::endl;
-    if(msPerMove>0 && getWinner() != NONE) {
+    if(msPerMove>0 && getWinner() == NONE) {
         timer -= MS;
     }
     return msPerMove > 0 && timer <= 0;

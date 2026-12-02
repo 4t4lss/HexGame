@@ -20,6 +20,7 @@
 
 class SDLOutput : public OutputInterface {
     private:
+        Player prevPlayer = NONE;
         WindowManager* wm;
         /*
          * description: Redraws one cell without affecting rest of board
