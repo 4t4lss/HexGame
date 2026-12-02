@@ -61,6 +61,8 @@ class GameLogic {
         */
         void writeMove(const Move& mov);
 
+        void resetBoard();
+
         bool decreaseTimer(int MS);
 
         /*

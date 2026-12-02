@@ -71,8 +71,7 @@ GameLogic::GameLogic(size_t boardSize, int timePerMove):
     currentPlayer{PLAYER1},
     turnNumber{1},
     msPerMove{timePerMove},
-    timer{timePerMove},
-    menu{0}
+    timer{timePerMove}
 {
     winner = NONE;
 }
@@ -133,6 +132,10 @@ bool GameLogic::decreaseTimer(int MS) {
         timer -= MS;
     }
     return msPerMove > 0 && timer <= 0;
+}
+
+void GameLogic::resetBoard() {
+    validMoveHistory.clear();
 }
 
 void GameLogic::nextTurn() {

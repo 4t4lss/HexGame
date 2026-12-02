@@ -474,28 +474,6 @@ void SDLOutput::drawCell(int row, int col, int p) {
 }
 
 
-void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, int outline) {
-    for (int yVals = -w/2; yVals < w/2; ++yVals) {
-        for (int xVals = -l/2; xVals < l/2; ++xVals) {
-            if ((pos.x + xVals <= WINDOW_COLS) && (pos.y + yVals <= WINDOW_ROWS)) {
-                wm->plotPixel(pos.x + xVals, pos.y + yVals, col);
-            }
-        }
-    }
-
-    if (outline > 0) {
-        drawLine(point(pos.x-(l/2), pos.y-(w/2)), 
-                point(pos.x + (l/2), pos.y-(w/2)), outlineColor, outline);
-        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
-                point(pos.x - (l/2), pos.y-(w/2)), outlineColor, outline);
-        drawLine(point(pos.x+(l/2), pos.y-(w/2)), 
-                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
-        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
-                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
-    }
-
-}
-
 SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
     //IMPLEMENT ME
 }
