@@ -481,7 +481,8 @@ SDLOutput::~SDLOutput(){
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
-    timerSS << 0;
+    timerSS << gl.getTimer()/1000;
+    timerSS << "." << gl.getTimer()%1000;
 
     if(lastMove.valid) {
         clearText();
