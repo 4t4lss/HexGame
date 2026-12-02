@@ -474,6 +474,28 @@ void SDLOutput::drawCell(int row, int col, int p) {
 }
 
 
+void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, int outline) {
+    for (int yVals = -w/2; yVals < w/2; ++yVals) {
+        for (int xVals = -l/2; xVals < l/2; ++xVals) {
+            if ((pos.x + xVals <= wm->WIDTH) && (pos.y + yVals <= wm->HEIGHT)) {
+                wm->plotPixel(pos.x + xVals, pos.y + yVals, col);
+            }
+        }
+    }
+
+    if (outline > 0) {
+        drawLine(point(pos.x-(l/2), pos.y-(w/2)), 
+                point(pos.x + (l/2), pos.y-(w/2)), outlineColor, outline);
+        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
+                point(pos.x - (l/2), pos.y-(w/2)), outlineColor, outline);
+        drawLine(point(pos.x+(l/2), pos.y-(w/2)), 
+                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
+        drawLine(point(pos.x-(l/2), pos.y+(w/2)), 
+                point(pos.x + (l/2), pos.y+(w/2)), outlineColor, outline);
+    }
+
+}
+
 SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
     //IMPLEMENT ME
 }
@@ -507,6 +529,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     timerSS << "." << std::setw(1) << (gl.getTimer()+50)%1000/100;
     color currCol;
     std::string plrWord;
+    
     if(gl.getCurrentPlayer() != prevPlayer) {
         if (gl.getCurrentPlayer() == 1) {
             currCol = wm->PLAYER1_COLOR;
@@ -535,14 +558,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
             currCol = wm->PLAYER2_COLOR;
         }
         drawWord(currCol, point(30,30), 10, plrWord);
-        int radius = wm->CELL_RADIUS;
-        int size = gl.getBoardSize();
-        for (int c = 0; c < size; ++c) {
-            for (int r = 0; r < size; ++r) {
-                int p = gl.getCellOwner(r,c);
-                drawCell(r,c,p);
-            }
-        }
+        outputHexBoard(gl, lastMove);
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
@@ -550,4 +566,31 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     wm->update();
     wm->Sleep(wm->MSPF);
 
+}
+
+void SDLOutput::outputHexBoard(const GameLogic& gl, const Move& lastMove) {
+
+        int radius = wm->CELL_RADIUS;
+        int size = gl.getBoardSize();
+        
+        const int lineThick = 25;
+        const int thick2 = lineThick / 2;
+
+        int sideCalc = radius * (3 * size - 1) / 4;
+        int upCalc = sqrt(3)*size*radius/4;
+        point left(wm->WIDTH*0.5 - sideCalc, wm->HEIGHT/2); 
+        point right(wm->WIDTH*0.5 + sideCalc, wm->HEIGHT/2); 
+        point up(wm->WIDTH*0.5, wm->HEIGHT/2 + upCalc); 
+        point down(wm->WIDTH*0.5, wm->HEIGHT/2 - upCalc); 
+
+        drawLine(point(left.x, left.y + thick2), point(up.x-thick2,up.y), wm->PLAYER1_COLOR, lineThick);
+        drawLine(point(up.x+thick2,up.y), point(right.x, right.y+thick2), wm->PLAYER2_COLOR, lineThick);
+        drawLine(point(right.x,right.y-thick2), point(down.x+thick2,down.y), wm->PLAYER1_COLOR, lineThick);
+        drawLine(point(down.x-thick2, down.y), point(left.x,left.y-thick2), wm->PLAYER2_COLOR, lineThick);
+        for (int c = 0; c < size; ++c) {
+            for (int r = 0; r < size; ++r) {
+                int p = gl.getCellOwner(r,c);
+                drawCell(r,c,p);
+            }
+        }
 }

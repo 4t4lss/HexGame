@@ -119,6 +119,7 @@ class SDLOutput : public OutputInterface {
         void outputPauseMenu();
         void outputHelpMenu();
         void outputMenuHeader();
+        void outputHexBoard(const GameLogic& gl, const Move& lastMove);
         /*
          * description:
          * return: 
