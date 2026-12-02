@@ -102,17 +102,17 @@ class SDLOutput : public OutputInterface {
 
     public:
         /*
-         * description:
-         * return: 
-         * precondition:
-         * postcondition:                                                   
+         * description: constructor, constructs SDLOutput with the Window Manager
+         * return: N/A
+         * precondition: none
+         * postcondition: SDLOutput is created
         */
         SDLOutput (WindowManager* wm);
         /*
-         * description:
-         * return: 
-         * precondition:
-         * postcondition:                                                   
+         * description: destructor
+         * return: N/A
+         * precondition: SDLOutput object exists
+         * postcondition: Existing object is deleted
         */
         ~SDLOutput();
         /*
@@ -156,10 +156,12 @@ class SDLOutput : public OutputInterface {
         */
         void outputHexBoard(const GameLogic& gl);
         /*
-         * description:
-         * return: 
-         * precondition:
-         * postcondition:                                                   
+         * description: Draws gameplay information and game updates on each frame
+         *              Timer, Current Player, draws newly claimed hexes
+         * return: void
+         * precondition: a plotter object exists, output mode is SDL, the GUI is
+         *              on the game screen and not in a menu, the game is active
+         * postcondition: a frame is drawn with the relevant information
         */
         void output(const GameLogic& gl, const Move& lastValidMove);
 };
