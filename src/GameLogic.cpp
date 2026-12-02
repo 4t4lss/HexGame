@@ -1,6 +1,4 @@
 #include "GameLogic.h"
-#include <sstream>
-#include <iostream>
 
 void GameLogic::pushAdjacent(const Cell& center, std::queue<Cell>& list,
         std::set<Cell>& visited, const Player p) {
@@ -72,7 +70,8 @@ GameLogic::GameLogic(size_t boardSize, int timePerMove):
     boardSize{boardSize},
     currentPlayer{PLAYER1},
     turnNumber{1},
-    msPerMove{timePerMove}
+    msPerMove{timePerMove},
+    timer{timePerMove}
 {
     winner = NONE;
 }
@@ -128,7 +127,7 @@ void GameLogic::writeMove(const Move& mov) {
 }
 
 bool GameLogic::decreaseTimer(int MS) {
-    std::cout << timer << "/" << msPerMove << std::endl;
+    //std::cout << timer << "/" << msPerMove << std::endl;
     if(msPerMove>0) {
         timer -= MS;
     }

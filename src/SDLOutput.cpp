@@ -8,7 +8,6 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
-#include <sstream>
 
 struct pointPair {
 
@@ -485,7 +484,7 @@ SDLOutput::~SDLOutput(){
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
-    timerSS << gl.getTimer()/1000;
+    timerSS << std::setw(2) << gl.getTimer()/1000;
     timerSS << "." << gl.getTimer()%1000;
 
     if(lastMove.valid) {

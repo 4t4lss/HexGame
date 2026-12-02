@@ -15,6 +15,8 @@
 #include "OutputInterface.h"
 #include <cmath>
 #include <string>
+#include <sstream>
+#include <iomanip>
 
 class SDLOutput : public OutputInterface {
     private:

@@ -2,6 +2,7 @@
 #define GAME_LOGIC_H
 
 #include "GameObjects.h"
+#include <sstream>
 #include <queue>
 #include <set>
 
