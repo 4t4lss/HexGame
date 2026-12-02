@@ -195,9 +195,13 @@ void SDLOutput::outputHelpMenu() {
 }
 
 void SDLOutput::outputMenuHeader(){
-    drawWord(wm->PLAYER1_COLOR, point(wm->WIDTH/2,60), 30, "HEX",true);
-    drawWord(wm->NOPLAYER_COLOR, point(wm->WIDTH/2,130), 10, "Made by GCC",true);
-    drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
+    const int r = 75;
+    drawWord(wm->PLAYER1_COLOR, point(496,160), 48, "HEX");
+    drawWord(wm->NOPLAYER_COLOR, point(380,270), 18, "Made by GCC");
+    drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+    drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+    drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
+    drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
 }
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
