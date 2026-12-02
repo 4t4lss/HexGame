@@ -504,13 +504,13 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
-void SDLOutput::outputMainMenu() {
+void SDLOutput::mainMenu() {
     drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
     drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
     drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
 }
 
-void SDLOutput::outputHexBoard(const GameLogic& gl, const Move& lastMove){
+void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;
