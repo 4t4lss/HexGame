@@ -10,7 +10,6 @@
 class TestOutput : public OutputInterface {
     private:
         std::ostream& out;
-        size_t moveCount;
     public:
         /*
         * description: paramtrized constructor
@@ -41,7 +40,7 @@ class TestOutput : public OutputInterface {
         *                output stream                 
         * 
         */
-        void output(const GameLogic& gl, const Move& lastMove);
+        void output(GameLogic gl, Move lastValidMove);
 };
 
 #endif

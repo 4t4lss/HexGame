@@ -1,21 +1,15 @@
 #include "TestOutput.h"
 
-TestOutput::TestOutput(std::ostream& outStream) : out(outStream), moveCount{0} {
+TestOutput::TestOutput(std::ostream& outStream) : out(outStream) {
 }
 
 TestOutput::~TestOutput() {
 }
 
-void TestOutput::output(const GameLogic& gl, const Move& lastMove) {
-    moveCount++;
-    out << "MOVE " << moveCount << ": " << (lastMove.valid? "ACCEPTED" : "REJECTED") << std::endl;
-    //if(!lastMove.valid) out << "REASON: " << lastMove.result << std::endl;
-    out << "TURN: " << static_cast<int>(gl.getCurrentPlayer()) << std::endl;
-    if(gl.getWinner() == NONE) {
-        out << "WINNER: none" <<std::endl;
-    }
-    else {
-        out << "WINNER: " << static_cast<int>(gl.getWinner()) << std::endl;
-    }
-    out << "HASH: " << hashGameState(gl) << std::endl;
+void TestOutput::output(GameLogic gl, Move lastValidMove) {
+   out << "MOVE" << gl.getTurnNumber() << ": " << lastValidMove.valid
+       << "TURN: " << lastValidMove.p
+       << "WINNER: " << gl.getWinner()
+       << "HASH: " << hashGameState(gl)
+       << std::endl;
 }
