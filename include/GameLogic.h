@@ -37,12 +37,12 @@ class GameLogic {
        
     public:
         /*
-         * description: constructs a GameLogic object calling GameObject Board 
+         * description: constructs a GameLogic object
          * return: void
          * precondition: none
          * postcondition: none.
         */
-        GameLogic(size_t boardSize, int timePerMove = 0);
+        GameLogic(int timePerMove = 0);
 
         /*
          * description: Returns whether a given Move is valid or not.
@@ -61,7 +61,7 @@ class GameLogic {
         */
         void writeMove(const Move& mov);
 
-        void resetBoard();
+        void newGame(size_t newSize);
 
         bool decreaseTimer(int MS);
 

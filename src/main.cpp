@@ -63,16 +63,18 @@ int main(int argc, char* argv[]) {
         testMode = false;
     }
 
-    GameLogic game(input->getBoardSize(),msPerMove);
+    GameLogic game(msPerMove);
 
-    Move move;
-    bool moveExists;
-    while(input->isRunning()) {
+    game.newGame(input->getBoardSize());
+    if(!testMode) static_cast<SDLOutput*>(output)->outputHexBoard(game);
+
+    while(input->isRunning()) { //While the window is open
         hexGame(input,output,game,wm);
     }
 
     delete input;
     delete output;
+    delete wm;
     return 0;
 }
 
@@ -101,6 +103,6 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
     output->output(game, move);
 }
 
-void mainMenu(InputInterface* input, OutputInterface* output, WindowManager* wm) {
-    
+void mainMenu(InputInterface* input, SDLOutput* output, WindowManager* wm) {
+    output->mainMenu();
 }

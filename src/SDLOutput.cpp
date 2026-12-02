@@ -558,7 +558,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
             currCol = wm->PLAYER2_COLOR;
         }
         drawWord(currCol, point(30,30), 10, plrWord);
-        outputHexBoard(gl, lastMove);
+        drawCell(lastMove.c.row,lastMove.c.col,lastMove.p);
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
@@ -568,7 +568,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 
 }
 
-void SDLOutput::outputHexBoard(const GameLogic& gl, const Move& lastMove) {
+void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
         int radius = wm->CELL_RADIUS;
         int size = gl.getBoardSize();
