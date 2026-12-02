@@ -16,6 +16,6 @@ WindowManager::WindowManager() :
 }
 
 void WindowManager::newSize(size_t boardSize) {
-    CELL_RADIUS = (int)(BOARD_SIZE_SCALE * WIDTH * 3/(10 * boardSize));
+    CELL_RADIUS = BOARD_SIZE_SCALE * WIDTH * 3.0/(10 * boardSize);
     BOARD_SIZE = boardSize;
 }
