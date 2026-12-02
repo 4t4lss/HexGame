@@ -13,6 +13,7 @@
 #include "WindowManager.h"
 #include "GameObjects.h"
 #include "OutputInterface.h"
+#include "charPlotter.h"
 #include <cmath>
 #include <string>
 #include <sstream>

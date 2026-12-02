@@ -8,7 +8,6 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
-#include "charPlotter.h"
 
 
 
@@ -91,7 +90,7 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered) {
     const int spacing = 8;
     if(centered) {
-        startPos.x = startPos.x - size * word.length()/2;
+        startPos.x = startPos.x - (word.length()-1)*(size+spacing/2);
     }
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
@@ -196,8 +195,8 @@ void SDLOutput::outputHelpMenu() {
 }
 
 void SDLOutput::outputMenuHeader(){
-    drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
-    drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
+    drawWord(wm->PLAYER1_COLOR, point(wm->WIDTH/2,60), 30, "HEX",true);
+    drawWord(wm->NOPLAYER_COLOR, point(wm->WIDTH/2,130), 10, "Made by GCC",true);
     drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
 }
 
