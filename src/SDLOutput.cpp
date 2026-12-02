@@ -505,6 +505,18 @@ SDLOutput::~SDLOutput(){
 }
 
 void SDLOutput::outputMainMenu() {
+    outputMenuHeader();
+}
+
+void SDLOutput::outputPauseMenu() {
+    outputMenuHeader();
+}
+
+void SDLOutput::outputHelpMenu() {
+    outputMenuHeader();
+}
+
+void SDLOutput::outputMenuHeader(){
     drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
     drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
     drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
