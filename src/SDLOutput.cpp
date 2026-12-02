@@ -485,7 +485,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
     timerSS << "Timer: ";
     timerSS << std::setw(2) << gl.getTimer()/1000;
-    timerSS << "." << gl.getTimer()%1000;
+    timerSS << "." << std::setw(1) << (gl.getTimer()+50)%1000/100;
 
     if(lastMove.valid) {
         color currCol;

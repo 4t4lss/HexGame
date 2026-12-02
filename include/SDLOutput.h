@@ -37,6 +37,9 @@ class SDLOutput : public OutputInterface {
          *                Doesn't update the screen.
         */
         void drawLine(point pos1, point pos2, color color, int size);
+
+        void drawBoard();
+
         /*
          * description: Uses plotter to draw a hexagon with centrepoint pos
          *              borderColor and fillColor determine the colours of the
