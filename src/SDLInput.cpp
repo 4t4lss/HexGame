@@ -11,15 +11,42 @@ bool SDLInput::getMove(Move& move) {
     bool moveExists = wm->mouseClick();
 
     if(moveExists){
+        float tx,ty; //Transformed cordinates
         int row, col;
 
         // store board size for coordinate conversion
-        size_t size = wm->BOARD_SIZE;
         point click = wm->getMouseClick();
-        row = (-SQRT_3*wm->HEIGHT - wm->WIDTH + 2 * click.x + 2 * SQRT_3 * click.y) /
-            (6.0 * wm->CELL_RADIUS) + (size-1.0)/2 + 0.5;
-        col = (-SQRT_3*wm->HEIGHT + wm->WIDTH - 2 * click.x + 2 * SQRT_3 * click.y) /
-            (6.0 * wm->CELL_RADIUS) + (size-1.0)/2 + 0.5;
+
+        //std::cout << "(" << click.x << "," << click.y << ")->";
+
+        click.x = click.x - wm->CENTERX; //Undo centering
+        click.y = click.y - wm->CENTERY + wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Undo centering
+
+        //std::cout << "(" << click.x << "," << click.y << ")->";
+
+        tx = (click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS); //Inverse Matrix Transformation
+        ty = (-click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS); //Inverse Matrix Transformation
+
+        row = static_cast<int>(tx+0.5);
+        col = static_cast<int>(ty+0.5);
+
+        //Checking Corners
+        float ct = 2*(tx-row) - (ty-col);
+        float cb = (tx-row) - 2*(ty-col);
+
+        if(fabs(ct) > 1 || fabs(cb) > 1) {
+            if(ct<0) {
+                if(ct<cb) row = row-1;
+                else col = col +1;
+            }
+            else {
+                if(ct<cb) col = col-1;
+                else row = row+1;
+            }
+        }
+
+        //std::cout << "(" << row << "," << col << ")" << std::endl;
+
 
         move.c.col = col;
         move.c.row = row;
