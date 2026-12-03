@@ -90,17 +90,17 @@ const int MARKER_RADIUS = 5;
 // -----------------------------------------------------------------------------
 
 void drawRectangle(SDL_Plotter& plotter,
-                   int left,
-                   int top,
-                   int width,
-                   int height,
-                   color c);
+        int left,
+        int top,
+        int width,
+        int height,
+        color c);
 
 void drawMarker(SDL_Plotter& plotter,
-                int centerX,
-                int centerY,
-                color c,
-                int radius = MARKER_RADIUS);
+        int centerX,
+        int centerY,
+        color c,
+        int radius = MARKER_RADIUS);
 
 void drawCursor(SDL_Plotter& plotter, point location);
 
@@ -138,8 +138,8 @@ int main(int argc, char* argv[]) {
 
         cout << "SDL_Plotter 4.0 Demonstration" << endl;
         cout << "Window dimensions: "
-             << plotter.getCol() << " columns x "
-             << plotter.getRow() << " rows" << endl;
+            << plotter.getCol() << " columns x "
+            << plotter.getRow() << " rows" << endl;
 
         printInstructions(soundFile);
 
@@ -179,7 +179,7 @@ int main(int argc, char* argv[]) {
             // getMouseDown() inspects the next SDL event directly.
             if (plotter.getMouseDown(mouseX, mouseY)) {
                 cout << "Mouse down: (" << mouseX << ", " << mouseY << ")"
-                     << endl;
+                    << endl;
                 drawMarker(plotter, mouseX, mouseY, color(0, 180, 0));
                 imageChanged = true;
             }
@@ -195,7 +195,7 @@ int main(int argc, char* argv[]) {
             // the same event in SDL_Plotter's queued-click interface.
             if (directMouseUpMode && plotter.getMouseUp(mouseX, mouseY)) {
                 cout << "Direct mouse up: ("
-                     << mouseX << ", " << mouseY << ")" << endl;
+                    << mouseX << ", " << mouseY << ")" << endl;
                 drawMarker(plotter, mouseX, mouseY, color(0, 0, 255));
                 imageChanged = true;
             }
@@ -245,11 +245,11 @@ int main(int argc, char* argv[]) {
                     // that behavior is retained by SDL_Plotter 4.0.
                     plotter.getMouseLocation(mouseX, mouseY);
                     cout << "Current mouse location returned as: ("
-                         << mouseX << ", " << mouseY << ")" << endl;
+                        << mouseX << ", " << mouseY << ")" << endl;
                 } else if (key == 'u' || key == 'U') {
                     directMouseUpMode = !directMouseUpMode;
                     cout << "Direct getMouseUp() mode: "
-                         << (directMouseUpMode ? "ON" : "OFF") << endl;
+                        << (directMouseUpMode ? "ON" : "OFF") << endl;
                 } else if (key == 'q' || key == 'Q') {
                     // Demonstrate explicit program-controlled termination.
                     plotter.setQuit(true);
@@ -283,12 +283,12 @@ int main(int argc, char* argv[]) {
                 const point click = plotter.getMouseClick();
 
                 cout << "Queued mouse click: ("
-                     << click.x << ", " << click.y << ")" << endl;
+                    << click.x << ", " << click.y << ")" << endl;
 
                 drawMarker(plotter,
-                           click.x,
-                           click.y,
-                           color(220, 0, 0));
+                        click.x,
+                        click.y,
+                        color(220, 0, 0));
                 imageChanged = true;
             }
 
@@ -309,7 +309,7 @@ int main(int argc, char* argv[]) {
         cout << "SDL_Plotter demonstration complete." << endl;
     } catch (const exception& e) {
         cerr << "Unable to run SDL_Plotter demonstration: "
-             << e.what() << endl;
+            << e.what() << endl;
         return 1;
     }
 
@@ -331,11 +331,11 @@ int main(int argc, char* argv[]) {
  * @param c Fill color.
  */
 void drawRectangle(SDL_Plotter& plotter,
-                   int left,
-                   int top,
-                   int width,
-                   int height,
-                   color c) {
+        int left,
+        int top,
+        int width,
+        int height,
+        color c) {
     for (int y = top; y < top + height; ++y) {
         for (int x = left; x < left + width; ++x) {
             plotter.plotPixel(x, y, c);
@@ -353,10 +353,10 @@ void drawRectangle(SDL_Plotter& plotter,
  * @param radius Number of pixels drawn outward from the center.
  */
 void drawMarker(SDL_Plotter& plotter,
-                int centerX,
-                int centerY,
-                color c,
-                int radius) {
+        int centerX,
+        int centerY,
+        color c,
+        int radius) {
     for (int y = centerY - radius; y <= centerY + radius; ++y) {
         for (int x = centerX - radius; x <= centerX + radius; ++x) {
             plotter.plotPixel(point(x, y), c);
@@ -442,7 +442,7 @@ void drawDemoScene(SDL_Plotter& plotter) {
         for (int x = 40; x < plotter.getCol() - 40; ++x) {
             const int r = (255 * x) / plotter.getCol();
             const int g = (255 * (y - gradientTop)) /
-                          (gradientBottom - gradientTop);
+                (gradientBottom - gradientTop);
             const int b = 255 - r;
 
             plotter.plotPixel(x, y, r, g, b);
@@ -452,11 +452,11 @@ void drawDemoScene(SDL_Plotter& plotter) {
     // Use the general rectangle helper to add a black baseline near the
     // bottom of the scene.
     drawRectangle(plotter,
-                  40,
-                  plotter.getRow() - 40,
-                  plotter.getCol() - 80,
-                  5,
-                  color(0, 0, 0));
+            40,
+            plotter.getRow() - 40,
+            plotter.getCol() - 80,
+            5,
+            color(0, 0, 0));
 }
 
 /**
@@ -470,8 +470,8 @@ void printPixelValue(SDL_Plotter& plotter, int x, int y) {
     const Uint32 value = plotter.getColor(x, y);
 
     cout << "  (" << setw(3) << x << ", " << setw(3) << y << ") = 0x"
-         << hex << uppercase << setw(8) << setfill('0') << value
-         << dec << nouppercase << setfill(' ') << endl;
+        << hex << uppercase << setw(8) << setfill('0') << value
+        << dec << nouppercase << setfill(' ') << endl;
 }
 
 /**

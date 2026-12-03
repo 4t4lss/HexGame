@@ -8,7 +8,6 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
-#include "charPlotter.h"
 
 
 
@@ -88,8 +87,11 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 }
 
 
-void SDLOutput::drawWord(color col, point startPos, int size, std::string word) {
+void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered) {
     const int spacing = 8;
+    if(centered) {
+        startPos.x = startPos.x - (word.length()-1)*(size+spacing/2);
+    }
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
         for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
@@ -130,10 +132,11 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
 }
 
 void SDLOutput::drawCell(int row, int col, int p) {
-        int posX = -round(3.0 * wm->CELL_RADIUS* (col - row) / 2); 
-        int posY = -round((SQRT_3 * wm->CELL_RADIUS) *
-                (wm->BOARD_SIZE - 1.0 - row - col) / 2);
-        point pos(posX + wm->CENTERX, posY + wm->CENTERY);
+        int posX = (3 * row - 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+            + wm->CENTERX;  //Center on Screen
+        int posY = SQRT_3 * (row + col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+            + wm->CENTERY - wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Center
+        point pos(posX, posY);
         color cellCol;
         if (p == 0) {
             cellCol = wm->NOPLAYER_COLOR; //neutral 
@@ -181,6 +184,7 @@ SDLOutput::~SDLOutput(){
 
 void SDLOutput::mainMenu() {
     outputMenuHeader();
+    wm->update();
 }
 
 void SDLOutput::outputPauseMenu() {
@@ -192,9 +196,13 @@ void SDLOutput::outputHelpMenu() {
 }
 
 void SDLOutput::outputMenuHeader(){
-    drawWord(wm->PLAYER1_COLOR, point(500,60), 30, "HEX");
-    drawWord(wm->NOPLAYER_COLOR, point(400,130), 10, "Made by GCC");
-    drawHexagon(point(80,80), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, 60);
+    const int r = 75;
+    drawWord(wm->PLAYER1_COLOR, point(496,160), 48, "HEX");
+    drawWord(wm->NOPLAYER_COLOR, point(380,270), 18, "Made by GCC");
+    drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+    drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+    drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
+    drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
 }
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
@@ -244,6 +252,8 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 }
 
 void SDLOutput::outputHexBoard(const GameLogic& gl) {
+
+    wm->clear();
 
         int radius = wm->CELL_RADIUS;
         int size = gl.getBoardSize();
