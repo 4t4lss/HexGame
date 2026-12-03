@@ -49,6 +49,8 @@ class WindowManager : public SDL_Plotter {
         void changeScene(Scene s);
         
         Scene getScene() const;
+
+        void clear();
 };
 
 #endif

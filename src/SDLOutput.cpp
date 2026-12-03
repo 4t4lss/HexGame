@@ -253,6 +253,8 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 
 void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
+    wm->clear();
+
         int radius = wm->CELL_RADIUS;
         int size = gl.getBoardSize();
         

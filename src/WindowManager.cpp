@@ -29,3 +29,11 @@ void WindowManager::changeScene(Scene s) {
 Scene WindowManager::getScene() const {
     return currentScene;
 }
+
+void WindowManager::clear() {
+    for(size_t r = 0; r < HEIGHT; ++r) {
+        for(size_t c = 0; c < WIDTH; ++c) {
+            plotPixel(c,r,BACKGROUND_COLOR);
+        }
+    }
+}
