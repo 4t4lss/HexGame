@@ -1,3 +1,12 @@
+/*
+ * Author: Brennan Ellis
+ * Assignment Title: SDL Input
+ * Assignment Description: Implements GameLogic.h
+ * Due Date: 12/04/2026
+ * Date Created: 11/13/2026
+ * Date Last Modified: 12/04/2026
+ */
+
 #include "GameLogic.h"
 
 void GameLogic::pushAdjacent(const Cell& center, std::queue<Cell>& list,

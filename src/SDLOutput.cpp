@@ -1,10 +1,9 @@
 /*
- * Author: Sam D'Agostino
+ * Author: Sam D'Agostino & Dominic Bassi
  * Assignment Title: SDL Output
- * Assignment Description: Generates the window and Displays the board using
- *  SDL plotter 
+ * Assignment Description: Implements SDLOutput.h
  * Due Date: 12/04/2026
- * Date Created: 11/18/2026
+ * Date Created: 10/23/2026
  * Date Last Modified: 12/04/2026
  */
 #include "SDLOutput.h"
