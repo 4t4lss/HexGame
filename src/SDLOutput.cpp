@@ -87,16 +87,18 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 }
 
 
-void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered) {
+void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered, bool clearBehind) {
     const int spacing = 8;
     if(centered) {
         startPos.x = startPos.x - (word.length()-1)*(size+spacing/2);
     }
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
-        for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
-            for (size_t x = currPos.x-size-3; x < currPos.x+size+3; ++x) {
-                wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+        if (clearBehind) {
+            for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
+                for (size_t x = currPos.x-size-3; x < currPos.x+size+3; ++x) {
+                    wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+                }
             }
         }
         drawLetter(col, currPos, size, word[i]);
@@ -195,6 +197,18 @@ void SDLOutput::mainMenu() {
             std::cout << currB.getText() << '\n';
             makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
                     currB.getLength(), currB.getWidth(), currB.getBorderThickness());
+            if (currB.getText().length() > 0) {
+               int wordSize = currB.getWidth() * 0.2;
+                //8 is the word spacing below
+               int wordSizeLength =  (currB.getText().length()-1)*(wordSize+8/2) * 2;
+               if (wordSizeLength > (currB.getLength() * 0.95)) {
+                   int newWordSize = ((currB.getLength()) / (currB.getText().length() - 1)) - 8;
+                   wordSize = newWordSize;
+               }
+
+               drawWord(currB.getBorderColor(), currB.getPosition(), wordSize, currB.getText(), true, false);
+
+            }
         }
     }
 
