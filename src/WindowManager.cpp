@@ -22,7 +22,6 @@ WindowManager::WindowManager() :
     button quit(1, 290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
     button help(2, 90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
     mainMenuButtons = std::vector<button>{seven, nine, eleven, quit, help};
-
     
     //Buttons displaying during gameplay
     button gHelp(1, 90, 90, "?", point(1000, 65), color(153, 153, 153), color(0, 0, 0), 5);
@@ -35,6 +34,7 @@ WindowManager::WindowManager() :
     button pwQuit(3, 400, 90, "Quit", point(600, 740), color(153, 153, 153), color(0, 0, 0), 5);
     pauseWinButtons = std::vector<button> {restart, mainMenu, pwQuit};
 
+    //Buttons displayed on the help screen
     button returnToGame(1, 90, 90, "?", point(1120, 830), color(153, 153, 153), color(0, 0, 0), 5);    
     helpButtons = std::vector<button> {returnToGame};
     
