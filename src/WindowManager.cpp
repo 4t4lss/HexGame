@@ -26,7 +26,7 @@ WindowManager::WindowManager() :
     //Buttons displaying during gameplay
     button gHelp(1, 90, 90, "?", point(1000, 65), color(153, 153, 153), color(0, 0, 0), 5);
     button pause(-1, 90, 90, "||", point(1115, 65), color(153, 153, 153), color(0, 0, 0), 5);
-    mainMenuButtons = std::vector<button> {gHelp, pause};
+    gameButtons = std::vector<button> {gHelp, pause};
 
     //Buttons displayed on the Pause and Win screen
     button restart(1, 400, 90, "Restart", point(600, 430), color(153, 153, 153), color(0, 0, 0), 5);
