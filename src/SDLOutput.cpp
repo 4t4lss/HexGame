@@ -184,14 +184,10 @@ SDLOutput::~SDLOutput(){
 
 void SDLOutput::mainMenu() {
     outputMenuHeader();
-    std::vector<button> mainButtons = wm->getMainMenuButtons();
-    if (mainButtons.size() != 0) {
-        for (size_t i = 0; i < mainButtons.size(); ++i) {
-            button currB = mainButtons.at(i);
-            std::cout << currB.getText() << '\n';
-            makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
-                    currB.getLength(), currB.getWidth(), currB.getBorderThickness());
-        }
+    for (button currB : wm->mainMenuButtons) {
+        //std::cout << currB.getText() << '\n';
+        makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
+                currB.getLength(), currB.getWidth(), currB.getBorderThickness());
     }
 
     wm->update();
