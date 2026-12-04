@@ -10,9 +10,10 @@ class button {
         color bodyColor;
         color borderColor;
         int borderThickness;
+        int returnCode;
 
     public:
-        button(int len, int wid, std::string txt, point p, color bodyC, color borderC, int border) {
+        button(int ret, int len, int wid, std::string txt, point p, color bodyC, color borderC, int border) {
             l = len;
             w = wid;
             text = txt;
@@ -20,6 +21,7 @@ class button {
             bodyColor = bodyC;
             borderColor = borderC;
             borderThickness = border;
+            returnCode = ret;
         };
 
         int getLength() {return l;}
@@ -28,6 +30,7 @@ class button {
         color getBodyColor() {return bodyColor;}
         color getBorderColor() {return borderColor;}
         int getBorderThickness() {return borderThickness;}
+        int getReturnCode() {return returnCode;}
 
         std::string getText() {return text;}
 

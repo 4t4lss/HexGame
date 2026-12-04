@@ -16,11 +16,11 @@ WindowManager::WindowManager() :
     currentScene(HEX_BOARD)
 {
     //Main menu buttons
-    button seven(400, 90, "7x7", point(600, 420), color(153, 153, 153), color(0, 0, 0), 5);
-    button nine(400, 90, "9x9", point(600, 560), color(153, 153, 153), color(0, 0, 0), 5);
-    button eleven(400, 90, "11x11", point(600, 700), color(153, 153, 153), color(0, 0, 0), 5);
-    button quit(290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
-    button help(90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
+    button seven(7, 400, 90, "7x7", point(600, 420), color(153, 153, 153), color(0, 0, 0), 5);
+    button nine(9, 400, 90, "9x9", point(600, 560), color(153, 153, 153), color(0, 0, 0), 5);
+    button eleven(11, 400, 90, "11x11", point(600, 700), color(153, 153, 153), color(0, 0, 0), 5);
+    button quit(-1, 290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
+    button help(-2, 90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
     mainMenuButtons = std::vector<button>{seven, nine, eleven, quit, help};
 
     //Buttons displaying during gameplay
