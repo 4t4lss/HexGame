@@ -26,6 +26,13 @@ struct charPlotter {
     char ch;
     std::vector<pointPair> points;
 
+    /*
+     * description: Stores the inputted character as well as a vector
+     * of points determined by accessing a rom
+     * precondition: char is alphanumeric, a space, or .!?_:
+     * postcondition: points will contain the currect pairs of points
+     * needed to draw the character
+     */
     charPlotter(const char ch) {
         this->ch = tolower(ch);
         switch (this->ch) {
