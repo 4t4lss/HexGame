@@ -41,7 +41,7 @@ class TestOutput : public OutputInterface {
         *                output stream                 
         * 
         */
-        void output(const GameLogic& gl, const Move& lastMove);
+        void output(const GameLogic& gl, const Move& lastValidMove);
 };
 
 #endif

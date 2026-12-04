@@ -1,5 +1,4 @@
 #include "GameLogic.h"
-#include <sstream>
 
 void GameLogic::pushAdjacent(const Cell& center, std::queue<Cell>& list,
         std::set<Cell>& visited, const Player p) {
@@ -54,8 +53,8 @@ bool GameLogic::detectWin(const Player p) {
             cellsToCheck.pop();
             if(!cellsToCheck.empty()) {
                 if((p == PLAYER1 &&
-                        //If Player 1, check if we're at the last row
-                        cellsToCheck.front().row == boardSize-1) ||
+                            //If Player 1, check if we're at the last row
+                            cellsToCheck.front().row == boardSize-1) ||
                         p == PLAYER2 &&
                         //If Player 2, check if we're at the last col
                         cellsToCheck.front().col == boardSize-1) {
@@ -67,13 +66,9 @@ bool GameLogic::detectWin(const Player p) {
     return win;
 }
 
-GameLogic::GameLogic(size_t boardSize):
-    boardSize{boardSize},
-    currentPlayer{PLAYER1},
-    turnNumber{1}
-{
-    winner = NONE;
-}
+GameLogic::GameLogic(int timePerMove):
+    msPerMove{timePerMove}
+{}
 
 bool GameLogic::validateMove(Move& mov) {
     //Check if out of bounds
@@ -114,13 +109,33 @@ bool GameLogic::validateMove(Move& mov) {
 }
 
 void GameLogic::writeMove(const Move& mov) {
-    board.emplace(mov.c, mov.p);
+    if(mov.valid) {
+        board.emplace(mov.c, mov.p);
 
-    if(detectWin(mov.p)) {
-        //If the game is won, update the game state
-        winner = mov.p;
-        currentPlayer=NONE;
+        if(detectWin(mov.p)) {
+            //If the game is won, update the game state
+            winner = mov.p;
+            currentPlayer=NONE;
+        }
     }
+}
+
+bool GameLogic::decreaseTimer(int MS) {
+    //std::cout << timer << "/" << msPerMove << std::endl;
+    if(msPerMove>0 && getWinner() == NONE) {
+        timer -= MS;
+    }
+    return msPerMove > 0 && timer <= 0;
+}
+
+void GameLogic::newGame(size_t newSize) {
+    validMoveHistory.clear();
+    board.clear();
+    boardSize = newSize;
+    currentPlayer = PLAYER1;
+    turnNumber = 1;
+    timer = msPerMove;
+    winner = NONE;
 }
 
 void GameLogic::nextTurn() {
@@ -129,6 +144,7 @@ void GameLogic::nextTurn() {
         //Swap the current Player
         currentPlayer = currentPlayer==PLAYER2?PLAYER1:PLAYER2;
     }
+    timer = msPerMove;
 }
 
 Player GameLogic::getWinner() const {
@@ -160,4 +176,8 @@ int GameLogic::getCellOwner(int row, int col) const {
 
 size_t GameLogic::getGameStatus() const {
     return winner;
+}
+
+int GameLogic::getTimer() const {
+    return timer;
 }

@@ -2,6 +2,7 @@
 #define GAME_LOGIC_H
 
 #include "GameObjects.h"
+#include <sstream>
 #include <queue>
 #include <set>
 
@@ -13,6 +14,8 @@ class GameLogic {
         size_t turnNumber;
         Player winner;
         std::vector<Move> validMoveHistory;
+        int timer;
+        int msPerMove;
 
         /*
          * description: Enqueues all unvisited neighbors of the center cell
@@ -34,12 +37,12 @@ class GameLogic {
        
     public:
         /*
-         * description: constructs a GameLogic object calling GameObject Board 
+         * description: constructs a GameLogic object
          * return: void
          * precondition: none
          * postcondition: none.
         */
-        GameLogic(size_t boardSize);
+        GameLogic(int timePerMove = 0);
 
         /*
          * description: Returns whether a given Move is valid or not.
@@ -57,6 +60,10 @@ class GameLogic {
          *  updated if the game is won
         */
         void writeMove(const Move& mov);
+
+        void newGame(size_t newSize);
+
+        bool decreaseTimer(int MS);
 
         /*
          * description: increments the turn counter and changes which player's
@@ -125,6 +132,8 @@ class GameLogic {
          * postcondition: none
         */
         size_t getGameStatus() const;
+
+        int getTimer() const;
 
 
 };

@@ -39,46 +39,94 @@
  * the row, and the column of a move.
  */
 
+bool testMode;
+
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm);
+void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+
 int main(int argc, char* argv[]) {
-	//Data Abstraction
+    //Data Abstraction
     InputInterface* input;
     OutputInterface* output;
     WindowManager* wm = nullptr;
+    int msPerMove = 0;
+    SDLOutput* casted;
     if(argc > 1) {
         input = new TestInput();
         output = new TestOutput(std::cout);
+        testMode = true;
     }
     else {
         wm = new WindowManager();
         input = new SDLInput(wm);
         output = new SDLOutput(wm);
+        msPerMove = 10000;
+        testMode = false;
+        wm->changeScene(MAIN_MENU);
+        casted = dynamic_cast<SDLOutput*>(output);
     }
 
-    GameLogic game(input->getBoardSize());
-    wm->newSize(game.getBoardSize());
+    GameLogic game(msPerMove);
 
-    Move move;
-    bool moveExists;
-    while(input->isRunning()) {
-        //User Input
-        moveExists = input->getMove(move);
-        if(moveExists) {
-            if(argc == 1){
-                move.p = game.getCurrentPlayer();
-            }
-            
-            //Data Processing
-            if(game.validateMove(move)) {
-                game.writeMove(move);
-                game.nextTurn();
+    if(testMode) {
+        game.newGame(input->getBoardSize());
+    }
+
+    while(input->isRunning()) { //While the window is open
+        if(testMode) {
+            hexGame(input,output,game,wm);
+        }
+        else {
+            switch (wm->getScene()) {
+                case MAIN_MENU:
+                    mainMenu(input,casted,game,wm);
+                    break;
+                case HEX_BOARD:
+                    hexGame(input,output,game,wm);
+                    break;
+                case HELP_SCREEN:
+                case PAUSE_MENU:
+                case RESULTS_SCREEN:
+                    break;
             }
         }
-
-        //Output
-        output->output(game, move);
     }
 
     delete input;
     delete output;
+    delete wm;
     return 0;
+}
+
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm) {
+    //User Input
+    Move move;
+    bool moveExists = input->getMove(move);
+    if(moveExists) {
+        if(!testMode){
+            move.p = game.getCurrentPlayer();
+        }
+
+        //Data Processing
+        if(game.validateMove(move)) {
+            game.writeMove(move);
+            game.nextTurn();
+        }
+    }
+    if(!testMode && game.decreaseTimer(wm->MSPF)) {
+        game.nextTurn();
+    }
+
+    //std::cout << game.getTimer() << std::endl;
+
+    //Output
+    output->output(game, move);
+}
+
+void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    output->mainMenu();
+
+    game.newGame(input->getBoardSize());
+    output->outputHexBoard(game);
+    wm->changeScene(HEX_BOARD);
 }

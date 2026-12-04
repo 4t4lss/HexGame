@@ -14,11 +14,21 @@
 
 #include "GameObjects.h"
 #include "SDL_Plotter.h"
+#include "uiButtons.h"
 
 #define SQRT_3 1.73205080757
 #define PI 3.1415926535
 
+enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN, PAUSE_MENU, RESULTS_SCREEN};
+
 class WindowManager : public SDL_Plotter {
+    private:
+        Scene currentScene;
+        std::vector<button> mainMenuButtons;
+        std::vector<button> gameButtons;
+        std::vector<button> pauseWinButtons;
+        std::vector<button> helpButtons;
+
     public:
         const size_t FPS = 30;
         const size_t MSPF = 1000/FPS;
@@ -30,8 +40,8 @@ class WindowManager : public SDL_Plotter {
         const color BACKGROUND_COLOR{255,255,255};
         const color BORDER_COLOR{0,0,0};
         const float BOARD_SIZE_SCALE = 0.9;
-        const size_t BOARD_VERTICAL_SHIFT  = 0;
-        int CELL_RADIUS;
+        const int BOARD_VERTICAL_SHIFT  = 0;
+        float CELL_RADIUS;
         int BOARD_SIZE;
 
         static const int CENTERX = WIDTH/2;
@@ -40,6 +50,15 @@ class WindowManager : public SDL_Plotter {
         WindowManager();
 
         void newSize(size_t boardSize);
+
+        void changeScene(Scene s);
+        
+        Scene getScene() const;
+
+        void clear();
+
+        std::vector<button> getMainMenuButtons() const;
+
 };
 
 #endif
