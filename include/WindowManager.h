@@ -14,6 +14,7 @@
 
 #include "GameObjects.h"
 #include "SDL_Plotter.h"
+#include "uiButtons.h"
 
 #define SQRT_3 1.73205080757
 #define PI 3.1415926535
@@ -23,6 +24,7 @@ enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN, PAUSE_MENU, RESULTS_SCREEN
 class WindowManager : public SDL_Plotter {
     private:
         Scene currentScene;
+        std::vector<button> mainMenuButtons;
 
     public:
         const size_t FPS = 30;
@@ -51,6 +53,9 @@ class WindowManager : public SDL_Plotter {
         Scene getScene() const;
 
         void clear();
+
+        std::vector<button> getMainMenuButtons() const;
+
 };
 
 #endif

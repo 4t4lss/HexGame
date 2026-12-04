@@ -8,7 +8,7 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
-
+#include <iostream>
 
 
 bool operator==(const color& lhs, const color& rhs) {
@@ -184,6 +184,16 @@ SDLOutput::~SDLOutput(){
 
 void SDLOutput::mainMenu() {
     outputMenuHeader();
+    std::vector<button> mainButtons = wm->getMainMenuButtons();
+    if (mainButtons.size() != 0) {
+        for (size_t i = 0; i < mainButtons.size(); ++i) {
+            button currB = mainButtons.at(i);
+            std::cout << currB.getText() << '\n';
+            makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
+                    currB.getLength(), currB.getWidth(), currB.getBorderThickness());
+        }
+    }
+
     wm->update();
 }
 
