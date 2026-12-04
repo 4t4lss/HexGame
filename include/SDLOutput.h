@@ -1,5 +1,5 @@
 /*
- * Author: Sam D'Agostino & Dominic Bassi
+ * Author: Sam D'Agostino, Dominic Bassi
  * Assignment Title: SDL Output
  * Assignment Description: Generates the window and Displays the board using
  *  SDL plotter 

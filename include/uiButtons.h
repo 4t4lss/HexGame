@@ -1,5 +1,5 @@
 /*
- * Author: Sam D'Agostino
+ * Author: Sam D'Agostino, Dominic Bassi
  * Assignment Title: UI Buttons
  * Assignment Description: A Class storing data for clickable
  * on-screen buttons
@@ -22,6 +22,13 @@ class button {
         size_t returnCode;
 
     public:
+        /*
+        * description: constructor
+        * return: none
+        * precondition: none
+        * postcondition: A new button object is created
+        * 
+        */
         button(int ret, int len, int wid, std::string txt,
                 point p, color bodyC, color borderC, int border) {
             l = len;
@@ -34,14 +41,76 @@ class button {
             returnCode = ret;
         };
 
+        /*
+        * description: Simple getter for length l
+        * return: int
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         int getLength() {return l;}
+
+        /*
+        * description: Simple getter for width w
+        * return: int
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         int getWidth() {return w;}
+
+        /*
+        * description: Simple getter for position pos
+        * return: point
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         point getPosition() {return pos;}
+
+        /*
+        * description: Simple getter for Fill Color bodyColor
+        * return: color
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         color getBodyColor() {return bodyColor;}
+
+        /*
+        * description: Simple getter for borderColor
+        * return: color
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         color getBorderColor() {return borderColor;}
+
+        /*
+        * description: Simple getter for borderThickness
+        * return: int
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         int getBorderThickness() {return borderThickness;}
+
+        /*
+        * description: Simple getter for return code
+        * return: size_t
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         size_t getReturnCode() {return returnCode;}
 
+        /*
+        * description: Checks if a click happened within the area of the button
+        * return: bool
+        * precondition: This object exists
+        * postcondition: true is returned if the point was inside the button
+        * 
+        */
         bool clickInside(point click) {
             bool inside = false;
             point topLeft = pos;
@@ -60,6 +129,13 @@ class button {
             return inside;
         }
 
+        /*
+        * description: Simple getter for text
+        * return: std::string
+        * precondition: This object exists
+        * postcondition: no change
+        * 
+        */
         std::string getText() {return text;}
 
 
