@@ -16,8 +16,12 @@ WindowManager::WindowManager() :
     currentScene(HEX_BOARD)
 {
 
-    button seven(30, 30, "Test", point(WIDTH/2, HEIGHT/2), color(75, 207, 72), color(60, 140, 110), 5);
-    mainMenuButtons = std::vector<button>{seven};
+    button seven(400, 90, "7x7", point(600, 420), color(153, 153, 153), color(0, 0, 0), 5);
+    button nine(400, 90, "9x9", point(600, 560), color(153, 153, 153), color(0, 0, 0), 5);
+    button eleven(400, 90, "11x11", point(600, 700), color(153, 153, 153), color(0, 0, 0), 5);
+    button quit(290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
+    button help(90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
+    mainMenuButtons = std::vector<button>{seven, nine, eleven, quit, help};
         setQuit(false);
 }
 
