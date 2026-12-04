@@ -1,3 +1,11 @@
+/*
+ * Author: Shawn Douglas & Brennan Ellis
+ * Assignment Title: Test Ouput
+ * Assignment Description: Puts output for test mode into cout
+ * Due Date: 12/04/2026
+ * Date Created: 10/23/2026
+ * Date Last Modified: 12/04/2026
+ */
 #ifndef TEST_OUTPUT
 #define TEST_OUTPUT
 

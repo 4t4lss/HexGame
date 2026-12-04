@@ -4,9 +4,9 @@
  * Assignment Description: A wrapper around SDL_Plotter that
  *  controls the variables that are shared between
  *  SDL_Input and SDL_Output classes
- * Due Date: 11/16/2026
+ * Due Date: 12/04/2026
  * Date Created: 11/16/2026
- * Date Last Modified: 11/16/2026
+ * Date Last Modified: 12/04/2026
  */
 
 #ifndef WINDOW_MANAGER_H
@@ -40,9 +40,6 @@ class WindowManager : public SDL_Plotter {
         float CELL_RADIUS;
         int BOARD_SIZE;
         std::vector<button> mainMenuButtons;
-        std::vector<button> gameButtons;
-        std::vector<button> pauseWinButtons;
-        std::vector<button> helpButtons;
 
         static const int CENTERX = WIDTH/2;
         static const int CENTERY = HEIGHT/2;

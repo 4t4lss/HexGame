@@ -1,3 +1,12 @@
+/*
+ * Author: Sam D'Agostino
+ * Assignment Title: UI Buttons
+ * Assignment Description: A Class storing data for clickable
+ * on-screen buttons
+ * Due Date: 12/04/2026
+ * Date Created: 12/04/2026
+ * Date Last Modified: 12/04/2026
+ */
 #include "SDL_Plotter.h"
 #include <string>
 

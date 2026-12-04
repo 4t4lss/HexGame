@@ -3,9 +3,9 @@
  * Assignment Title: Hex Game
  * Assignment Description: The main loop of the game. Controls passing
  *  information between the input, game logic, and output.
- * Due Date: 11/13/2026
+ * Due Date: 12/04/2026
  * Date Created: 10/23/2026
- * Date Last Modified: 11/06/2026
+ * Date Last Modified: 12/04/2026
  */
 #include "GameObjects.h"
 #include "GameLogic.h"
