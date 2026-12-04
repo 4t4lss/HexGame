@@ -56,12 +56,18 @@ bool SDLInput::getMove(Move& move) {
 }
 
 size_t SDLInput::getBoardSize() {
-    size_t TEST_SIZE;
-    std::cout << "Enter board size: " << std::flush;
-    std::cin >> TEST_SIZE;
-    wm->newSize(TEST_SIZE);
+    bool clickExists = wm->mouseClick();
+    size_t returnCode = 0;
 
-    return TEST_SIZE;
+    if(clickExists){
+        point click = wm->getMouseClick();
+        for(button b : wm->mainMenuButtons) {
+            if(b.clickInside(click)) {
+                returnCode = b.getReturnCode();
+            }
+        }
+    }
+    return returnCode;
 }
 
 bool SDLInput::isRunning() {

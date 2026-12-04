@@ -24,10 +24,6 @@ enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN, PAUSE_MENU, RESULTS_SCREEN
 class WindowManager : public SDL_Plotter {
     private:
         Scene currentScene;
-        std::vector<button> mainMenuButtons;
-        std::vector<button> gameButtons;
-        std::vector<button> pauseWinButtons;
-        std::vector<button> helpButtons;
 
     public:
         const size_t FPS = 30;
@@ -43,6 +39,10 @@ class WindowManager : public SDL_Plotter {
         const int BOARD_VERTICAL_SHIFT  = 0;
         float CELL_RADIUS;
         int BOARD_SIZE;
+        std::vector<button> mainMenuButtons;
+        std::vector<button> gameButtons;
+        std::vector<button> pauseWinButtons;
+        std::vector<button> helpButtons;
 
         static const int CENTERX = WIDTH/2;
         static const int CENTERY = HEIGHT/2;
