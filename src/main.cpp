@@ -68,6 +68,10 @@ int main(int argc, char* argv[]) {
 
     GameLogic game(msPerMove);
 
+    if(testMode) {
+        game.newGame(input->getBoardSize());
+    }
+
     while(input->isRunning()) { //While the window is open
         if(testMode) {
             hexGame(input,output,game,wm);
