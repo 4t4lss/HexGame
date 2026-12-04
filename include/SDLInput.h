@@ -1,3 +1,11 @@
+/*
+ * Author: Shawn Douglas & Andres Cardinas
+ * Assignment Title: SDL Input
+ * Assignment Description: Gets Input Through Clicks from SDL_Plotter
+ * Due Date: 12/04/2026
+ * Date Created: 11/16/2026
+ * Date Last Modified: 12/04/2026
+ */
 #ifndef SDL_INPUT
 #define SDL_INPUT
 

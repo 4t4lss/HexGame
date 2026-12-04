@@ -1,3 +1,12 @@
+/*
+ * Author: Brennan Ellis
+ * Assignment Title: Output Interface
+ * Assignment Description: Provides an Interface for output
+ * which can be used in both test mode and SDL Mode
+ * Due Date: 12/04/2026
+ * Date Created: 10/23/2026
+ * Date Last Modified: 12/04/2026
+ */
 #ifndef OUTPUT_INTERFACE
 #define OUTPUT_INTERFACE
 

@@ -1,3 +1,12 @@
+/*
+ * Author: Brennan Ellis
+ * Assignment Title: Game Logic
+ * Assignment Description: Controls the board logic, including
+ * move validation, win detection, and changing turns
+ * Due Date: 12/04/2026
+ * Date Created: 10/23/2026
+ * Date Last Modified: 12/04/2026
+ */
 #ifndef GAME_LOGIC_H
 #define GAME_LOGIC_H
 

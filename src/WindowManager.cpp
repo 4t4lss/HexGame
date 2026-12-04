@@ -4,9 +4,9 @@
  * Assignment Description: A wrapper around SDL_Plotter that
  *  controls the variables that are shared between
  *  SDL_Input and SDL_Output classes
- * Due Date: 11/16/2026
+ * Due Date: 12/04/2026
  * Date Created: 11/16/2026
- * Date Last Modified: 11/16/2026
+ * Date Last Modified: 12/04/2026
  */
 #include "WindowManager.h"
 #include <string>
@@ -16,12 +16,12 @@ WindowManager::WindowManager() :
     currentScene(HEX_BOARD)
 {
     //Main menu buttons
-    button seven(7, 400, 90, "7x7", point(600, 420), color(153, 153, 153), color(0, 0, 0), 5);
-    button nine(9, 400, 90, "9x9", point(600, 560), color(153, 153, 153), color(0, 0, 0), 5);
-    button eleven(11, 400, 90, "11x11", point(600, 700), color(153, 153, 153), color(0, 0, 0), 5);
-    button quit(1, 290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
-    button help(2, 90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
-    mainMenuButtons = std::vector<button>{seven, nine, eleven, quit, help};
+    button seven(7, 400, 90, "7x7", point(600, 420), color(102, 255, 102), color(0, 204, 0), 5);
+    button nine(9, 400, 90, "9x9", point(600, 560), color(255, 255, 102), color(204, 204, 0), 5);
+    button eleven(11, 400, 90, "11x11", point(600, 700), color(255,102,102), color(204, 0, 0), 5);
+    button quit(1, 290, 100, "Quit", point(195, 825), color(102, 102, 102), color(0, 0, 0), 5);
+    //button help(2, 90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
+    mainMenuButtons = std::vector<button>{seven, nine, eleven, quit};
 
     /*
     //Buttons displaying during gameplay

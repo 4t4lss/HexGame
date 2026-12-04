@@ -1,3 +1,13 @@
+/*
+ * Author: Brennan Ellis
+ * Assignment Title: Game Objects
+ * Assignment Description: Holds a variety of Game Objects used
+ * across the entire project, including the Board type, Player Enum Type,
+ * Cells, and Moves
+ * Due Date: 12/04/2026
+ * Date Created: 10/23/2026
+ * Date Last Modified: 12/04/2026
+ */
 #ifndef GAME_OBJECTS_H
 #define GAME_OBJECTS_H
 

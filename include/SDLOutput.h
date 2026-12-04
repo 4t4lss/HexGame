@@ -1,11 +1,11 @@
 /*
- * Author: Sam D'Agostino
+ * Author: Sam D'Agostino & Dominic Bassi
  * Assignment Title: SDL Output
  * Assignment Description: Generates the window and Displays the board using
  *  SDL plotter 
- * Due Date: 11/18/2026
- * Date Created: 11/18/2026
- * Date Last Modified: 11/18/2026
+ * Due Date: 12/04/2026
+ * Date Created: 11/16/2026
+ * Date Last Modified: 12/04/2026
  */
 #ifndef SDL_OUTPUT
 #define SDL_OUTPUT

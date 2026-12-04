@@ -3,9 +3,9 @@
  * Assignment Title: SDL Output
  * Assignment Description: Generates the window and Displays the board using
  *  SDL plotter 
- * Due Date: 11/18/2026
+ * Due Date: 12/04/2026
  * Date Created: 11/18/2026
- * Date Last Modified: 11/18/2026
+ * Date Last Modified: 12/04/2026
  */
 #include "SDLOutput.h"
 #include <iostream>

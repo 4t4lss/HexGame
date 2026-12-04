@@ -1,3 +1,11 @@
+/*
+ * Author: Sam D'Agastino
+ * Assignment Title: Char Plotter
+ * Assignment Description: Plots characters through SDL
+ * Due Date: 12/04/2026
+ * Date Created: 12/02/2026
+ * Date Last Modified: 12/04/2026
+ */
 #include <vector>
 #include "SDL_Plotter.h"
 #include <cmath>
@@ -6,7 +14,6 @@
 using namespace std;
 
 struct pointPair {
-
     point p1, p2;
     pointPair(point p1, point p2) {
         this->p1 = p1;
