@@ -182,6 +182,10 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
+void drawButtons(std::vector<button> buttons){
+    
+}
+
 void SDLOutput::mainMenu() {
     outputMenuHeader();
     std::vector<button> mainButtons = wm->getMainMenuButtons();

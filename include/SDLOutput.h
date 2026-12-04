@@ -101,6 +101,15 @@ class SDLOutput : public OutputInterface {
         */
         void makeBox(point pos, color col, color outlineColor, int l, int w, int outline);
 
+        /*
+         * description: draws all the buttons from a button vector
+         * return: void
+         * precondition: a plotter object exists, output mode is SDL
+         * postcondition: All of the buttons inside of the button 
+         *                list are drawn according to their parameters
+        */
+        void drawButtons(std::vector<button> buttons);
+
     public:
         /*
          * description: constructor, constructs SDLOutput with the Window Manager
