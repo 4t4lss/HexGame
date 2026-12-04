@@ -1,5 +1,5 @@
 /*
- * Author: Brennan Ellis & Sam D'Agostino
+ * Author: Brennan Ellis, Dominic Bassi, Sam D'Agostino
  * Assignment Title: Window Manager
  * Assignment Description: Implements WindowManager.h
  * Due Date: 12/04/2026

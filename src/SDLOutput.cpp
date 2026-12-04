@@ -1,5 +1,5 @@
 /*
- * Author: Sam D'Agostino & Dominic Bassi
+ * Author: Sam D'Agostino, Dominic Bassi
  * Assignment Title: SDL Output
  * Assignment Description: Implements SDLOutput.h
  * Due Date: 12/04/2026
@@ -177,13 +177,9 @@ void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, 
 
 }
 
-SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
-    //IMPLEMENT ME
-}
+SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{}
 
-SDLOutput::~SDLOutput(){
-    //IMPLEMENT ME
-}
+SDLOutput::~SDLOutput(){}
 
 void drawButtons(std::vector<button> buttons){
 
