@@ -24,7 +24,8 @@ bool TestInput::getMove(Move& move) {
     move.c = Cell(row,col);
     move.p = static_cast<Player>(player);
 
-    //std::cout << "Player: " << player+0 << " at " << row << " " << col << std::endl;
+    //std::cout << "Player: " << player+0 << " at "
+    //<< row << " " << col << std::endl;
 
     return true; //A move always exists in test mode
 }

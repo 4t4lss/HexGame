@@ -32,8 +32,9 @@ class GameLogic {
          * return: void
          * precondition: valid parameters are passed in
          * postcondition: none
-        */
-        void pushAdjacent(const Cell& center, std::queue<Cell>& list, std::set<Cell>& visited, const Player p);
+         */
+        void pushAdjacent(const Cell& center, std::queue<Cell>& list,
+                std::set<Cell>& visited, const Player p);
         /*
          * description: detects whether player p has reached both ends of the 
          *  hex grid.
@@ -41,16 +42,16 @@ class GameLogic {
          * precondition: a valid GameLogic object has been instantiated, 
          *  a valid player has been passed.
          * postcondition: returns true if game has been won by player p.
-        */
+         */
         bool detectWin(const Player p);
-       
+
     public:
         /*
          * description: constructs a GameLogic object
          * return: void
-         * precondition: none
+         * precondition: timePerMove is an int
          * postcondition: none.
-        */
+         */
         GameLogic(int timePerMove = 0);
 
         /*
@@ -58,7 +59,7 @@ class GameLogic {
          * return: boolean
          * precondition: a valid GameLogic object exists.
          * postcondition: returns true if move valid.
-        */
+         */
         bool validateMove(Move& mov);
 
         /*
@@ -67,11 +68,27 @@ class GameLogic {
          * precondition: The move passed has to be a valid move.
          * postcondition: Board now conatains Move, and the Game State is
          *  updated if the game is won
-        */
+         */
         void writeMove(const Move& mov);
 
+        /*
+         * description: Prepares the GameLogic class for a new game
+         * return: void
+         * precondition: newSize is valid
+         * postcondition: move history will be cleared, the board will be
+         * cleared, the new board size will be set, the turn counter will be
+         * reset to 1, the current player will be reset to player 1, and winner
+         * will be set to NONE
+         */
         void newGame(size_t newSize);
 
+        /*
+         * description: Decreases the timer by the amount of MS provided
+         * return: bool: true if the timer is <= 0, false otherwise
+         * precondition: MS is positive
+         * postcondition: timer will be decreased by MS if the game is
+         * not yet won
+         */
         bool decreaseTimer(int MS);
 
         /*
@@ -80,7 +97,7 @@ class GameLogic {
          * return: void
          * precondition: A valid GameLogic object has been instantiated.
          * postcondition: turnNumber increments, currentPlayer alternates
-        */
+         */
         void nextTurn();
 
         /*
@@ -88,7 +105,7 @@ class GameLogic {
          * return: Player
          * precondition: a GameLogic object has been instantiated
          * postcondition: none
-        */
+         */
         Player getCurrentPlayer() const;
 
         /*
@@ -96,7 +113,7 @@ class GameLogic {
          * return: Player(NONE, PLAYER1, PLAYER2)
          * precondition: A GameLogic object has been instantiated.
          * postcondition: none
-        */
+         */
         Player getWinner() const;
 
         /*
@@ -104,7 +121,7 @@ class GameLogic {
          * return: Board (unordered_map<Cell,Player>)
          * precondition: A valid board object exists.
          * postcondition: none
-        */
+         */
         Board getBoard() const;
 
         /*
@@ -113,7 +130,7 @@ class GameLogic {
          * precondition: a GameLogic object and a GameObject object have been
          *  instantiated with a valid board size. 
          * postcondition: none
-        */
+         */
         size_t getBoardSize() const;
 
         /*
@@ -130,7 +147,7 @@ class GameLogic {
          * precondition: a row and column must be passed and a GameLogic
          *  object must be instantiated.
          * postcondition: none
-        */
+         */
         int getCellOwner(int row, int col) const;
 
         /*
@@ -139,9 +156,16 @@ class GameLogic {
          * return: size_t, 0 for none, 1 for player1, 2 for player2
          * precondition: the GameLogic object exists
          * postcondition: none
-        */
+         */
         size_t getGameStatus() const;
 
+        /*
+         * description: Returns and int containing the amount of milliseconds
+         * left on the timer
+         * return: int: milliseconds left
+         * precondition: the GameLogic object exists
+         * postcondition: none
+         */
         int getTimer() const;
 
 

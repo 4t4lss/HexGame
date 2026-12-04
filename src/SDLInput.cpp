@@ -29,12 +29,14 @@ bool SDLInput::getMove(Move& move) {
         //std::cout << "(" << click.x << "," << click.y << ")->";
 
         click.x = click.x - wm->CENTERX; //Undo centering
-        click.y = click.y - wm->CENTERY + wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Undo centering
+        click.y = click.y - wm->CENTERY +
+            wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Undo centering
 
         //std::cout << "(" << click.x << "," << click.y << ")->";
 
-        tx = (click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS); //Inverse Matrix Transformation
-        ty = (-click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS); //Inverse Matrix Transformation
+        //Inverse Matrix Tranformations
+        tx = (click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS);
+        ty = (-click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS);
 
         row = static_cast<int>(tx+0.5);
         col = static_cast<int>(ty+0.5);

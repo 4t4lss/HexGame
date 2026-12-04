@@ -20,7 +20,7 @@ class OutputInterface {
          * return: N/A
          * precondition: The called object exists
          * postcondition: Called object has been destroyed and memory is freed
-        */
+         */
         virtual ~OutputInterface() = default;
         /*
          * description: Outputs the results of the last valid move in the
@@ -30,7 +30,7 @@ class OutputInterface {
          *              The game exists
          * postcondition: The results of the turn have been outputted to
          *             the active Output mode
-        */
+         */
         virtual void output(const GameLogic& gl, const Move& lastValidMove) = 0;
 };
 
