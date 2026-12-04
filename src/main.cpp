@@ -136,4 +136,7 @@ void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowM
         wm->changeScene(HEX_BOARD);
         cout << game.getBoardSize();
     }
+    if(boardSize == 1) {
+        wm->setQuit(true);
+    }
 }
