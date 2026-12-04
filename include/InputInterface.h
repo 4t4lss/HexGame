@@ -19,14 +19,14 @@ class InputInterface {
          * return: N/A
          * precondition: The called object exists
          * postcondition: Called object has been destroyed and memory is freed
-        */
+         */
         virtual ~InputInterface() = default;
         /*
          * description: Returns the size of the game board
          * return: size_t: length and width of the board
          * precondition: A board object exists
          * postcondition: No changes to objects
-        */
+         */
         virtual size_t getBoardSize() = 0;
         /*
          * description: Gets the details of a player turn from the
@@ -36,7 +36,7 @@ class InputInterface {
          * precondition: none
          * postcondition: Created a move object initialized with the
          *          inputed turn data
-        */
+         */
         virtual bool getMove(Move& m) = 0;
         /*
          * description: Checks if the input source is still active, 
@@ -44,7 +44,7 @@ class InputInterface {
          * return: boolean
          * precondition: none
          * postcondition: none
-        */
+         */
         virtual bool isRunning() = 0;
 };
 

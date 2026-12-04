@@ -22,28 +22,28 @@ class SDLInput : public InputInterface {
          * return: 
          * precondition:
          * postcondition:                                                   
-        */
+         */
         SDLInput (WindowManager* wm);
         /*
          * description:
          * return: 
          * precondition:
          * postcondition:                                                   
-        */
+         */
         ~SDLInput();
         /*
          * description:
          * return: 
          * precondition:
          * postcondition:                                                   
-        */
+         */
         bool getMove(Move& m);
         /*
          * description:
          * return: 
          * precondition:
          * postcondition:                                                   
-        */
+         */
         size_t getBoardSize();
         bool isRunning();
 };

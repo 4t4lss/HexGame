@@ -78,8 +78,10 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 
     charPlotter chP(ch);
     for (size_t i = 0; i < chP.points.size(); ++i) {
-        point pos1(pos.x + (chP.points[i].p1.x * size), pos.y + (chP.points[i].p1.y * size));
-        point pos2(pos.x + (chP.points[i].p2.x * size), pos.y + (chP.points[i].p2.y * size));
+        point pos1(pos.x + (chP.points[i].p1.x * size),
+                pos.y + (chP.points[i].p1.y * size));
+        point pos2(pos.x + (chP.points[i].p2.x * size),
+                pos.y + (chP.points[i].p2.y * size));
         drawLine(pos1, pos2, col, 3);
     }
 

@@ -22,7 +22,8 @@ class button {
         size_t returnCode;
 
     public:
-        button(int ret, int len, int wid, std::string txt, point p, color bodyC, color borderC, int border) {
+        button(int ret, int len, int wid, std::string txt,
+                point p, color bodyC, color borderC, int border) {
             l = len;
             w = wid;
             text = txt;

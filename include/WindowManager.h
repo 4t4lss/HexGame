@@ -19,7 +19,8 @@
 #define SQRT_3 1.73205080757
 #define PI 3.1415926535
 
-enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN, PAUSE_MENU, RESULTS_SCREEN};
+enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN,
+    PAUSE_MENU, RESULTS_SCREEN};
 
 class WindowManager : public SDL_Plotter {
     private:
@@ -49,7 +50,7 @@ class WindowManager : public SDL_Plotter {
         void newSize(size_t boardSize);
 
         void changeScene(Scene s);
-        
+
         Scene getScene() const;
 
         void clear();

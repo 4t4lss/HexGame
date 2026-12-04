@@ -28,7 +28,7 @@ class SDLOutput : public OutputInterface {
          * return: void
          * precondition: A board and windowmanager exist, the cell is in bounds
          * postcondition: The cell is redrawn with the player colour
-        */
+         */
         void drawCell(int row, int col, int p);
         /*
          * description: Uses plotter to draw a line from pos1 to pos2
@@ -37,7 +37,7 @@ class SDLOutput : public OutputInterface {
          * precondition: Plotter is an active SDL_Plotter, output mode is SDL
          * postcondition: A new line is drawn on the plotter. 
          *                Doesn't update the screen.
-        */
+         */
         void drawLine(point pos1, point pos2, color color, int size);
 
         /*
@@ -49,7 +49,7 @@ class SDLOutput : public OutputInterface {
          * precondition: Plotter is an active SDL_Plotter, output mode is SDL
          * postcondition: Hexagon is drawn on plotter.
          *                Doesn't update the screen.
-        */
+         */
         void drawHexagon(const point& pos, const color& borderColor,
                 const color& fillColor, const int& radius);
         /*
@@ -60,7 +60,7 @@ class SDLOutput : public OutputInterface {
          * precondition: Plotter is an active SDL_Plotter, output mode is SDL
          *               A hexagon with centre at pos of radius radius exists
          * postcondition: Existing hexagon is edited to be filled with color
-        */
+         */
         void fillHexagon(color color, point pos, int radius);
         /*
          * description: Takes in a string and displays it on the screen with
@@ -71,7 +71,8 @@ class SDLOutput : public OutputInterface {
          * postcondition: The string is written onto the screen's memory
          *
          */
-        void drawWord(color col, point startPos, int size, std::string word, bool centered = false, bool clearBehind = true);
+        void drawWord(color col, point startPos, int size, std::string word,
+                bool centered = false, bool clearBehind = true);
         /*
          * description: Utilizes charPlotter struct and draws lines between
          *              pointPairs.
@@ -98,8 +99,9 @@ class SDLOutput : public OutputInterface {
          * return: void
          * precondition: a plotter object exists, output mode is SDL
          * postcondition: a box of the specified parameters is drawn                            
-        */
-        void makeBox(point pos, color col, color outlineColor, int l, int w, int outline);
+         */
+        void makeBox(point pos, color col, color outlineColor,
+                int l, int w, int outline);
 
         /*
          * description: draws all the buttons from a button vector
@@ -107,72 +109,74 @@ class SDLOutput : public OutputInterface {
          * precondition: a plotter object exists, output mode is SDL
          * postcondition: All of the buttons inside of the button 
          *                list are drawn according to their parameters
-        */
+         */
         void drawButtons(std::vector<button> buttons);
 
     public:
         /*
-         * description: constructor, constructs SDLOutput with the Window Manager
+         * description: constructs SDLOutput with the Window Manager
          * return: N/A
          * precondition: none
          * postcondition: SDLOutput is created
-        */
+         */
         SDLOutput (WindowManager* wm);
         /*
          * description: destructor
          * return: N/A
          * precondition: SDLOutput object exists
          * postcondition: Existing object is deleted
-        */
+         */
         ~SDLOutput();
         /*
          * description: Displays the main menu and its buttons
          * return: void
          * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The main menu, including the menu banner and it's buttons is
-         *                 drawn
-        */
+         * postcondition: The main menu, including the menu banner and 
+         *                 its buttons are drawn
+         */
         void mainMenu();
         /*
          * description: Displays the pause menu and its buttons
          * return: void
          * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The pause menu, including the menu banner and it's buttons is
-         *                 drawn
-        */
+         * postcondition: The pause menu, including the menu banner and
+         *                 its buttons are drawn
+         */
         void outputPauseMenu();
         /*
          * description: Displays the help menu and its buttons
          * return: void
          * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The help menu, including the menu banner, the help text,
-         *                and it's buttons is drawn
-        */
+         * postcondition: The help menu, including the menu banner,
+         *                 the help text, its buttons are drawn
+         */
         void outputHelpMenu();
         /*
-         * description: Draws the header that appears on the menus: Game title, GCC,
-         *              and hexagon designs.
+         * description: Draws the header that appears on the menus: Game title,
+         *              GCC and hexagon designs.
          * return: void
          * precondition: a plotter object exists, output mode is SDL
          * postcondition: The header is drawn        
-        */
+         */
         void outputMenuHeader();
         /*
          * description: Draws the board of hexagons including the cell owners
          * return: void
-         * precondition: a plotter object exists, output mode is SDL, the GUI is
-         *              on the game screen and not in a menu.
-         * postcondition: The board representing the current state of the game is drawn
-        */
+         * precondition: a plotter object exists, output mode is SDL, the GUI
+         *              is on the game screen and not in a menu.
+         * postcondition: The board representing the current state of
+         *              the game is drawn
+         */
         void outputHexBoard(const GameLogic& gl);
         /*
-         * description: Draws gameplay information and game updates on each frame
-         *              Timer, Current Player, draws newly claimed hexes
+         * description: Draws gameplay information and game updates on each
+         *              frame Timer, Current Player, draws newly claimed hexes
          * return: void
-         * precondition: a plotter object exists, output mode is SDL, the GUI is
-         *              on the game screen and not in a menu, the game is active
+         * precondition: a plotter object exists, output mode is SDL,
+         *              the GUI is on the game screen and not in a menu,
+         *              the game is active
          * postcondition: a frame is drawn with the relevant information
-        */
+         */
         void output(const GameLogic& gl, const Move& lastValidMove);
 };
 
