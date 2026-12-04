@@ -25,6 +25,9 @@ class WindowManager : public SDL_Plotter {
     private:
         Scene currentScene;
         std::vector<button> mainMenuButtons;
+        std::vector<button> gameButtons;
+        std::vector<button> pauseWinButtons;
+        std::vector<button> helpButtons;
 
     public:
         const size_t FPS = 30;
