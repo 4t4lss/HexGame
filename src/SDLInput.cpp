@@ -1,3 +1,12 @@
+/*
+ * Author: Sam D'Agostino
+ * Assignment Title: SDL Input
+ * Assignment Description: Implements SDLOutput.h
+ * Due Date: 12/04/2026
+ * Date Created: 11/16/2026
+ * Date Last Modified: 12/4/2026
+ */
+
 #include "SDLInput.h"
 #include <iostream>
 

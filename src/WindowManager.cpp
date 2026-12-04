@@ -1,13 +1,12 @@
 /*
- * Author: Brennan Ellis
+ * Author: Brennan Ellis & Sam D'Agostino
  * Assignment Title: Window Manager
- * Assignment Description: A wrapper around SDL_Plotter that
- *  controls the variables that are shared between
- *  SDL_Input and SDL_Output classes
+ * Assignment Description: Implements WindowManager.h
  * Due Date: 12/04/2026
  * Date Created: 11/16/2026
  * Date Last Modified: 12/04/2026
  */
+
 #include "WindowManager.h"
 #include <string>
 

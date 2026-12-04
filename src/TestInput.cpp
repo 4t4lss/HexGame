@@ -1,3 +1,12 @@
+/*
+ * Author: Shawn Douglas
+ * Assignment Title: Test Input
+ * Assignment Description: implements TestInput.h
+ * Due Date: 12/04/2026
+ * Date Created: 10/23/2026
+ * Date Last Modified: 12/04/2026
+ */
+
 #include "TestInput.h"
 
 TestInput::TestInput() {
