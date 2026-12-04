@@ -126,7 +126,14 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
 void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
     output->mainMenu();
 
-    game.newGame(input->getBoardSize());
-    output->outputHexBoard(game);
-    wm->changeScene(HEX_BOARD);
+    size_t boardSize = input->getBoardSize();
+
+    if(boardSize >= 5) {
+        cout << boardSize << endl;
+        game.newGame(boardSize);
+        wm->newSize(boardSize);
+        output->outputHexBoard(game);
+        wm->changeScene(HEX_BOARD);
+        cout << game.getBoardSize();
+    }
 }

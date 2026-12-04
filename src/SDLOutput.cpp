@@ -190,13 +190,10 @@ void drawButtons(std::vector<button> buttons){
 
 void SDLOutput::mainMenu() {
     outputMenuHeader();
-    std::vector<button> mainButtons = wm->getMainMenuButtons();
-    if (mainButtons.size() != 0) {
-        for (size_t i = 0; i < mainButtons.size(); ++i) {
-            button currB = mainButtons.at(i);
-            std::cout << currB.getText() << '\n';
-            makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
-                    currB.getLength(), currB.getWidth(), currB.getBorderThickness());
+    for (button currB : wm->mainMenuButtons) {
+        //std::cout << currB.getText() << '\n';
+        makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
+                currB.getLength(), currB.getWidth(), currB.getBorderThickness());
             if (currB.getText().length() > 0) {
                int wordSize = currB.getWidth() * 0.2;
                 //8 is the word spacing below
@@ -209,7 +206,6 @@ void SDLOutput::mainMenu() {
                drawWord(currB.getBorderColor(), currB.getPosition(), wordSize, currB.getText(), true, false);
 
             }
-        }
     }
 
     wm->update();
