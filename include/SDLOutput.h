@@ -71,7 +71,7 @@ class SDLOutput : public OutputInterface {
          * postcondition: The string is written onto the screen's memory
          *
          */
-        void drawWord(color col, point startPos, int size, std::string word, bool centered = false);
+        void drawWord(color col, point startPos, int size, std::string word, bool centered = false, bool clearBehind = true);
         /*
          * description: Utilizes charPlotter struct and draws lines between
          *              pointPairs.
@@ -100,6 +100,15 @@ class SDLOutput : public OutputInterface {
          * postcondition: a box of the specified parameters is drawn                            
         */
         void makeBox(point pos, color col, color outlineColor, int l, int w, int outline);
+
+        /*
+         * description: draws all the buttons from a button vector
+         * return: void
+         * precondition: a plotter object exists, output mode is SDL
+         * postcondition: All of the buttons inside of the button 
+         *                list are drawn according to their parameters
+        */
+        void drawButtons(std::vector<button> buttons);
 
     public:
         /*

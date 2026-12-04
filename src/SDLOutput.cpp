@@ -8,7 +8,7 @@
  * Date Last Modified: 11/18/2026
  */
 #include "SDLOutput.h"
-
+#include <iostream>
 
 
 bool operator==(const color& lhs, const color& rhs) {
@@ -87,16 +87,18 @@ void SDLOutput::drawLetter(const color& col, point pos, int size, char ch) {
 }
 
 
-void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered) {
+void SDLOutput::drawWord(color col, point startPos, int size, std::string word,bool centered, bool clearBehind) {
     const int spacing = 8;
     if(centered) {
         startPos.x = startPos.x - (word.length()-1)*(size+spacing/2);
     }
     for (size_t i = 0; word[i] != '\0'; ++i) {
         point currPos(startPos.x + ((2 * size) + spacing) * i, startPos.y);
-        for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
-            for (size_t x = currPos.x-size-3; x < currPos.x+size+3; ++x) {
-                wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+        if (clearBehind) {
+            for (size_t y = currPos.y-size-3; y < currPos.y+size+3; ++y) {
+                for (size_t x = currPos.x-size-3; x < currPos.x+size+3; ++x) {
+                    wm->plotPixel(x, y, wm->BACKGROUND_COLOR);
+                }
             }
         }
         drawLetter(col, currPos, size, word[i]);
@@ -132,23 +134,23 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
 }
 
 void SDLOutput::drawCell(int row, int col, int p) {
-        int posX = (3 * row - 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-            + wm->CENTERX;  //Center on Screen
-        int posY = SQRT_3 * (row + col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-            + wm->CENTERY - wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Center
-        point pos(posX, posY);
-        color cellCol;
-        if (p == 0) {
-            cellCol = wm->NOPLAYER_COLOR; //neutral 
-        }
-        else if (p == 1) {
-            cellCol = wm->PLAYER1_COLOR;
-        }
-        else {
-            cellCol = wm->PLAYER2_COLOR;
-        }
+    int posX = (3 * row - 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERX;  //Center on Screen
+    int posY = SQRT_3 * (row + col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERY - wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Center
+    point pos(posX, posY);
+    color cellCol;
+    if (p == 0) {
+        cellCol = wm->NOPLAYER_COLOR; //neutral 
+    }
+    else if (p == 1) {
+        cellCol = wm->PLAYER1_COLOR;
+    }
+    else {
+        cellCol = wm->PLAYER2_COLOR;
+    }
 
-        drawHexagon(pos, wm->BORDER_COLOR, cellCol, wm->CELL_RADIUS);  
+    drawHexagon(pos, wm->BORDER_COLOR, cellCol, wm->CELL_RADIUS);  
 }
 
 
@@ -182,8 +184,30 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
+void drawButtons(std::vector<button> buttons){
+
+}
+
 void SDLOutput::mainMenu() {
     outputMenuHeader();
+    for (button currB : wm->mainMenuButtons) {
+        //std::cout << currB.getText() << '\n';
+        makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
+                currB.getLength(), currB.getWidth(), currB.getBorderThickness());
+        if (currB.getText().length() > 0) {
+            int wordSize = currB.getWidth() * 0.2;
+            //8 is the word spacing below
+            int wordSizeLength =  (currB.getText().length()-1)*(wordSize+8/2) * 2;
+            if (wordSizeLength > (currB.getLength() * 0.95)) {
+                int newWordSize = ((currB.getLength()) / (currB.getText().length() - 1)) - 8;
+                wordSize = newWordSize;
+            }
+
+            drawWord(currB.getBorderColor(), currB.getPosition(), wordSize, currB.getText(), true, false);
+
+        }
+    }
+
     wm->update();
 }
 
@@ -193,6 +217,11 @@ void SDLOutput::outputPauseMenu() {
 
 void SDLOutput::outputHelpMenu() {
     outputMenuHeader();
+    drawWord(color(0,0,0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
+    drawWord(color(0,0,0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
+    drawWord(color(0,0,0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
+    drawWord(color(0,0,0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
+    drawWord(color(0,0,0), point(wm->CENTERX, 730), 10, "tiles.", true);
 }
 
 void SDLOutput::outputMenuHeader(){
@@ -212,7 +241,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     timerSS << "." << std::setw(1) << (gl.getTimer()+50)%1000/100;
     color currCol;
     std::string plrWord;
-    
+
     if(gl.getCurrentPlayer() != prevPlayer) {
         if (gl.getCurrentPlayer() == 1) {
             currCol = wm->PLAYER1_COLOR;
@@ -229,7 +258,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         drawWord(currCol, point(30,30), 10, plrWord);
     }
     if(lastMove.valid) {
-        
+
         prevPlayer = gl.getCurrentPlayer();
 
         if (gl.getWinner() == 1) {
@@ -245,7 +274,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
-    
+
     wm->update();
     wm->Sleep(wm->MSPF);
 
@@ -255,29 +284,29 @@ void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
     wm->clear();
 
-        int radius = wm->CELL_RADIUS;
-        int size = gl.getBoardSize();
-        
-        const int lineThick = 25;
-        const int thick2 = lineThick / 2;
+    int radius = wm->CELL_RADIUS;
+    int size = gl.getBoardSize();
 
-        int sideCalc = radius * (3 * (size * 2) - 1) / 4;
-        int upCalc = sqrt(3)*(size*2)*radius/4;
-        point left(wm->WIDTH*0.5 - sideCalc, wm->HEIGHT/2); 
-        point right(wm->WIDTH*0.5 + sideCalc, wm->HEIGHT/2); 
-        point up(wm->WIDTH*0.5, wm->HEIGHT/2 + upCalc); 
-        point down(wm->WIDTH*0.5, wm->HEIGHT/2 - upCalc); 
+    const int lineThick = 25;
+    const int thick2 = lineThick / 2;
 
-        drawLine(point(left.x, left.y + thick2), point(up.x-thick2,up.y), wm->PLAYER2_COLOR, lineThick);
-        drawLine(point(up.x+thick2,up.y), point(right.x, right.y+thick2), wm->PLAYER1_COLOR, lineThick);
-        drawLine(point(right.x,right.y-thick2), point(down.x+thick2,down.y), wm->PLAYER2_COLOR, lineThick);
-        drawLine(point(down.x-thick2, down.y), point(left.x,left.y-thick2), wm->PLAYER1_COLOR, lineThick);
-        
-        for (int c = 0; c < size; ++c) {
-            for (int r = 0; r < size; ++r) {
-                int p = gl.getCellOwner(r,c);
-                drawCell(r,c,p);
-            }
+    int sideCalc = radius * (3 * (size * 2) - 1) / 4;
+    int upCalc = sqrt(3)*(size*2)*radius/4;
+    point left(wm->WIDTH*0.5 - sideCalc, wm->HEIGHT/2); 
+    point right(wm->WIDTH*0.5 + sideCalc, wm->HEIGHT/2); 
+    point up(wm->WIDTH*0.5, wm->HEIGHT/2 + upCalc); 
+    point down(wm->WIDTH*0.5, wm->HEIGHT/2 - upCalc); 
+
+    drawLine(point(left.x, left.y + thick2), point(up.x-thick2,up.y), wm->PLAYER2_COLOR, lineThick);
+    drawLine(point(up.x+thick2,up.y), point(right.x, right.y+thick2), wm->PLAYER1_COLOR, lineThick);
+    drawLine(point(right.x,right.y-thick2), point(down.x+thick2,down.y), wm->PLAYER2_COLOR, lineThick);
+    drawLine(point(down.x-thick2, down.y), point(left.x,left.y-thick2), wm->PLAYER1_COLOR, lineThick);
+
+    for (int c = 0; c < size; ++c) {
+        for (int r = 0; r < size; ++r) {
+            int p = gl.getCellOwner(r,c);
+            drawCell(r,c,p);
         }
-        
+    }
+
 }

@@ -68,6 +68,10 @@ int main(int argc, char* argv[]) {
 
     GameLogic game(msPerMove);
 
+    if(testMode) {
+        game.newGame(input->getBoardSize());
+    }
+
     while(input->isRunning()) { //While the window is open
         if(testMode) {
             hexGame(input,output,game,wm);
@@ -122,7 +126,15 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
 void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
     output->mainMenu();
 
-    game.newGame(input->getBoardSize());
-    output->outputHexBoard(game);
-    wm->changeScene(HEX_BOARD);
+    size_t boardSize = input->getBoardSize();
+
+    if(boardSize >= 5) {
+        game.newGame(boardSize);
+        wm->newSize(boardSize);
+        output->outputHexBoard(game);
+        wm->changeScene(HEX_BOARD);
+    }
+    if(boardSize == 1) {
+        wm->setQuit(true);
+    }
 }

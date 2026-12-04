@@ -14,6 +14,7 @@
 
 #include "GameObjects.h"
 #include "SDL_Plotter.h"
+#include "uiButtons.h"
 
 #define SQRT_3 1.73205080757
 #define PI 3.1415926535
@@ -38,6 +39,10 @@ class WindowManager : public SDL_Plotter {
         const int BOARD_VERTICAL_SHIFT  = 0;
         float CELL_RADIUS;
         int BOARD_SIZE;
+        std::vector<button> mainMenuButtons;
+        std::vector<button> gameButtons;
+        std::vector<button> pauseWinButtons;
+        std::vector<button> helpButtons;
 
         static const int CENTERX = WIDTH/2;
         static const int CENTERY = HEIGHT/2;
@@ -51,6 +56,9 @@ class WindowManager : public SDL_Plotter {
         Scene getScene() const;
 
         void clear();
+
+        std::vector<button> getMainMenuButtons() const;
+
 };
 
 #endif
