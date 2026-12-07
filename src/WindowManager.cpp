@@ -16,16 +16,23 @@ WindowManager::WindowManager() :
     currentScene(HEX_BOARD)
 {
     //Main menu buttons
-    button seven(7, 400, 90, "7x7", point(600, 420), color(153, 153, 153), color(0, 0, 0), 5);
-    button nine(9, 400, 90, "9x9", point(600, 560), color(153, 153, 153), color(0, 0, 0), 5);
-    button eleven(11, 400, 90, "11x11", point(600, 700), color(153, 153, 153), color(0, 0, 0), 5);
-    button quit(1, 290, 100, "Quit", point(195, 825), color(153, 153, 153), color(0, 0, 0), 5);
-    button help(2, 90, 90, "?", point(1105, 822), color(153, 153, 153), color(0, 0, 0), 5);
-    mainMenuButtons = std::vector<button>{seven, nine, eleven, quit, help};
-    
+    button seven(7, 400, 90, "7x7", point(600, 420),
+            color(102, 255, 102), color(0, 204, 0), 5);
+    button nine(9, 400, 90, "9x9", point(600, 560),
+            color(255, 255, 102), color(204, 204, 0), 5);
+    button eleven(11, 400, 90, "11x11", point(600, 700),
+            color(255,102,102), color(204, 0, 0), 5);
+    button quit(1, 290, 100, "Quit", point(195, 825),
+            color(102, 102, 102), color(0, 0, 0), 5);
+    button help(2, 90, 90, "?", point(1105, 822),
+    color(153, 153, 153), color(0, 0, 0), 5);
+    mainMenuButtons = std::vector<button>{seven, nine, eleven, quit};
+
     //Buttons displaying during gameplay
-    button gHelp(1, 90, 90, "?", point(1000, 65), color(153, 153, 153), color(0, 0, 0), 5);
-    button pause(2, 90, 90, "#", point(1115, 65), color(153, 153, 153), color(0, 0, 0), 5);
+    button gHelp(1, 90, 90, "?", point(1000, 65),
+    color(153, 153, 153), color(0, 0, 0), 5);
+    button pause(-1, 90, 90, "#", point(1115, 65),
+    color(153, 153, 153), color(0, 0, 0), 5);
     gameButtons = std::vector<button> {gHelp, pause};
 
     //Buttons displayed on the Pause and Win screen
@@ -35,9 +42,9 @@ WindowManager::WindowManager() :
     pauseWinButtons = std::vector<button> {restart, mainMenu, pwQuit};
 
     //Buttons displayed on the help screen
-    button returnToGame(1, 90, 90, "?", point(1120, 830), color(153, 153, 153), color(0, 0, 0), 5);    
+    button returnToGame(1, 90, 90, "?", point(1120, 830),
+    color(153, 153, 153), color(0, 0, 0), 5);    
     helpButtons = std::vector<button> {returnToGame};
-    
     setQuit(false);
 }
 

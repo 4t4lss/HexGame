@@ -124,7 +124,7 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
 }
 
 void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
-    output->mainMenu();
+    output->outputMenu();
 
     size_t boardSize = input->getBoardSize();
 

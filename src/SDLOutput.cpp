@@ -184,55 +184,80 @@ SDLOutput::~SDLOutput(){
     //IMPLEMENT ME
 }
 
-void drawButtons(std::vector<button> buttons){
+void SDLOutput::outputMenu(Player winner){
+    if (wm->getScene() != lastScene){
+        wm->clear();
+        // Display the win screen
+        if (wm->getScene() == RESULTS_SCREEN) {
+            color winColor = (winner == PLAYER1) ? wm->PLAYER1_COLOR : wm->PLAYER2_COLOR;
+            std::string winTitle = (winner == PLAYER1) ? "Player 1" : "Player 2";
+            drawWord(winColor, point(wm->CENTERX, 135), 40, winTitle, true);
+            drawWord(winColor, point(wm->CENTERX, 285), 40, "Wins!", true);
+        }
+        else if (wm->getScene() != HEX_BOARD) {
+            // Output the menu header
+            const int r = 75;
+            drawWord(wm->PLAYER1_COLOR, point(496, 160), 48, "HEX");
+            drawWord(wm->NOPLAYER_COLOR, point(380, 270), 18, "Made by GCC");
+            drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+            drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+            drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
+            drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
 
+            // Write the help text if the scene is the help screen
+            if (wm->getScene() == HELP_SCREEN) {
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 730), 10, "tiles.", true);
+            }
+        }
+
+        // Output the buttons
+        outputMenuButtons();
+    }
+    
+    wm->update();
+    wm->Sleep(wm->MSPF);
 }
 
-void SDLOutput::mainMenu() {
-    outputMenuHeader();
-    for (button currB : wm->mainMenuButtons) {
-        //std::cout << currB.getText() << '\n';
+void SDLOutput::outputMenuButtons(){
+    const std::vector<button> *buttons = &wm->gameButtons;
+    Scene scene = wm->getScene();
+
+    if(scene == MAIN_MENU){
+        buttons = &wm->mainMenuButtons;
+    }
+    else if(scene == PAUSE_MENU || scene == RESULTS_SCREEN){
+        buttons = &wm->pauseWinButtons;
+    }
+    else if(scene == HELP_SCREEN){
+        buttons = &wm->helpButtons;
+    }
+    else{
+        buttons = &wm->gameButtons;
+    }
+
+    for (button currB : *buttons) {
+        // std::cout << currB.getText() << '\n';
         makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
                 currB.getLength(), currB.getWidth(), currB.getBorderThickness());
         if (currB.getText().length() > 0) {
             int wordSize = currB.getWidth() * 0.2;
-            //8 is the word spacing below
-            int wordSizeLength =  (currB.getText().length()-1)*(wordSize+8/2) * 2;
+            // 8 is the word spacing below
+            int wordSizeLength = (currB.getText().length() - 1) * (wordSize + 8 / 2) * 2;
             if (wordSizeLength > (currB.getLength() * 0.95)) {
                 int newWordSize = ((currB.getLength()) / (currB.getText().length() - 1)) - 8;
                 wordSize = newWordSize;
             }
 
             drawWord(currB.getBorderColor(), currB.getPosition(), wordSize, currB.getText(), true, false);
-
         }
     }
-
-    wm->update();
 }
 
-void SDLOutput::outputPauseMenu() {
-    outputMenuHeader();
-}
 
-void SDLOutput::outputHelpMenu() {
-    outputMenuHeader();
-    drawWord(color(0,0,0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 730), 10, "tiles.", true);
-}
-
-void SDLOutput::outputMenuHeader(){
-    const int r = 75;
-    drawWord(wm->PLAYER1_COLOR, point(496,160), 48, "HEX");
-    drawWord(wm->NOPLAYER_COLOR, point(380,270), 18, "Made by GCC");
-    drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
-    drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
-    drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
-    drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
-}
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
@@ -241,7 +266,12 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     timerSS << "." << std::setw(1) << (gl.getTimer()+50)%1000/100;
     color currCol;
     std::string plrWord;
-
+    
+    if(lastScene != HEX_BOARD){
+        outputMenuButtons();
+        lastScene = HEX_BOARD;
+    }
+    
     if(gl.getCurrentPlayer() != prevPlayer) {
         if (gl.getCurrentPlayer() == 1) {
             currCol = wm->PLAYER1_COLOR;
@@ -273,7 +303,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         drawCell(lastMove.c.row,lastMove.c.col,lastMove.p);
     }
 
-    drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
+    drawWord(wm->NOPLAYER_COLOR, point(630,30), 10, timerSS.str());
 
     wm->update();
     wm->Sleep(wm->MSPF);
@@ -308,5 +338,4 @@ void SDLOutput::outputHexBoard(const GameLogic& gl) {
             drawCell(r,c,p);
         }
     }
-
 }
