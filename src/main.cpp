@@ -65,7 +65,7 @@ int main(int argc, char* argv[]) {
         wm = new WindowManager();
         input = new SDLInput(wm);
         output = new SDLOutput(wm);
-        msPerMove = 10000;
+        msPerMove = 15000;
         testMode = false;
         wm->changeScene(MAIN_MENU);
         sdlOut = dynamic_cast<SDLOutput*>(output);

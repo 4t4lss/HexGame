@@ -230,22 +230,22 @@ void SDLOutput::outputMenu(Player winner){
 
 void SDLOutput::outputMenuButtons(){
     const std::vector<button> *buttons = &wm->gameButtons;
-    Scene scene = wm->getScene();
-
-    if(scene == MAIN_MENU){
-        buttons = &wm->mainMenuButtons;
-    }
-    else if(scene == PAUSE_MENU){
-        buttons = &wm->pauseButtons;
-    }
-    else if(scene == RESULTS_SCREEN){
-        buttons = &wm->resultsButtons;
-    }
-    else if(scene == HELP_SCREEN){
-        buttons = &wm->helpButtons;
-    }
-    else{
-        buttons = &wm->gameButtons;
+    switch (wm->getScene()) {
+        case MAIN_MENU:
+            buttons = &wm->mainMenuButtons;
+            break;
+        case PAUSE_MENU:
+            buttons = &wm->pauseButtons;
+            break;
+        case RESULTS_SCREEN:
+            buttons = &wm->resultsButtons;
+            break;
+        case HELP_SCREEN:
+            buttons = &wm->helpButtons;
+            break;
+        case HEX_BOARD:
+            buttons = &wm->gameButtons;
+            break;
     }
 
     for (button currB : *buttons) {
