@@ -47,6 +47,7 @@ void mainMenu(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager
 void resultsScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 void pauseScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 void helpScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void gameButtons(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 
 int main(int argc, char* argv[]) {
     //Data Abstraction
@@ -86,6 +87,7 @@ int main(int argc, char* argv[]) {
         else {
             switch (wm->getScene()) {
                 case HEX_BOARD:
+                    gameButtons(sdlIn,sdlOut,game,wm);
                     hexGame(input,output,game,wm,move);
                     break;
                 case MAIN_MENU:
@@ -167,10 +169,38 @@ void resultsScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowMa
     }
 }
 
+void gameButtons(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    output->outputMenu();
+
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE) { 
+        wm->changeScene(PAUSE_MENU);
+        std::cout << "In switch for game buttons\n";
+    }
+    else if(instruction == HELP) {
+        wm->changeScene(HELP_SCREEN);
+    }
+}
+
 void helpScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE){
+        wm->changeScene(HEX_BOARD);
+        output->outputHexBoard(game);
+    }
     output->outputMenu();
 }
 
 void pauseScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE){
+        wm->changeScene(HEX_BOARD);
+        output->outputHexBoard(game);
+    }else if(instruction == GO_TO_MAIN_MENU){
+        wm->changeScene(MAIN_MENU);
+    }else if(instruction == QUIT){
+        wm->setQuit(true);
+    }
+
     output->outputMenu();
 }

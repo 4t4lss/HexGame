@@ -16,6 +16,7 @@
 class SDLInput : public InputInterface {
     private:
         WindowManager* wm;
+        point lastClick;
     public:
         /*
          * description:
@@ -45,6 +46,7 @@ class SDLInput : public InputInterface {
          * postcondition:                                                   
          */
         size_t getBoardSize();
+        size_t getHelp();
         size_t getInstruction();
         bool isRunning();
 };

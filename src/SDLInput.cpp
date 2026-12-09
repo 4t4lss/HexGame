@@ -17,14 +17,14 @@ SDLInput::~SDLInput() {
 }
 
 bool SDLInput::getMove(Move& move) {
-    bool moveExists = wm->mouseClick();
+    bool moveExists = lastClick.x != -1;
 
     if(moveExists){
         float tx,ty; //Transformed cordinates
         int row, col;
 
         // store board size for coordinate conversion
-        point click = wm->getMouseClick();
+        point click = lastClick;
 
         //std::cout << "(" << click.x << "," << click.y << ")->";
 
@@ -56,6 +56,9 @@ bool SDLInput::getMove(Move& move) {
             }
         }
 
+        lastClick.x = -1;
+        lastClick.y = -1;
+
         //std::cout << "(" << row << "," << col << ")" << std::endl;
 
         move.c.col = col;
@@ -82,6 +85,12 @@ size_t SDLInput::getInstruction() {
             case HELP_SCREEN:
                 buttons = &wm->helpButtons;
                 break;
+            case HEX_BOARD:
+                buttons = &wm->gameButtons;
+                break;
+            case MAIN_MENU:
+                buttons = &wm->mainMenuButtons;
+                break;
             default:
                 break;
 
@@ -92,23 +101,20 @@ size_t SDLInput::getInstruction() {
                 returnCode = b.getReturnCode();
             }
         }
+
+        if(returnCode == 0) {
+            lastClick = click;
+        }
+        else {
+            lastClick.x = -1;
+            lastClick.y = -1;
+        }
     }
     return returnCode;
 }
 
 size_t SDLInput::getBoardSize() {
-    bool clickExists = wm->mouseClick();
-    size_t returnCode = 0;
-
-    if(clickExists){
-        point click = wm->getMouseClick();
-        for(button b : wm->mainMenuButtons) {
-            if(b.clickInside(click)) {
-                returnCode = b.getReturnCode();
-            }
-        }
-    }
-    return returnCode;
+    return getInstruction();
 }
 
 bool SDLInput::isRunning() {
