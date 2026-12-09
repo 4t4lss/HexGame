@@ -23,6 +23,7 @@ class SDLOutput : public OutputInterface {
     private:
         Player prevPlayer = NONE;
         const size_t ERR_MSG_LENGTH = 20;
+        Scene lastScene = HEX_BOARD;
         WindowManager* wm;
         /*
          * description: Redraws one cell without affecting rest of board
@@ -105,13 +106,13 @@ class SDLOutput : public OutputInterface {
                 int l, int w, int outline);
 
         /*
-         * description: draws all the buttons from a button vector
+         * description: Draws the buttons that appear on the menus using
+         *              a list of buttons for each screen.
          * return: void
          * precondition: a plotter object exists, output mode is SDL
-         * postcondition: All of the buttons inside of the button 
-         *                list are drawn according to their parameters
+         * postcondition: The buttons are drawn       
          */
-        void drawButtons(std::vector<button> buttons);
+        void outputMenuButtons();
 
     public:
         /*
@@ -128,38 +129,20 @@ class SDLOutput : public OutputInterface {
          * postcondition: Existing object is deleted
          */
         ~SDLOutput();
+
         /*
-         * description: Displays the main menu and its buttons
+         * description: Draws a complete menu onto the screen
+         *      merged multiple functions
+         *      menuHeader: Displayed the header that appears on most menus
+         *                      (Title, Authors, Hex designs)
+         *      Each individual menu: Help screen and Win Screen had unique 
+         *                      aspects.
          * return: void
          * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The main menu, including the menu banner and 
-         *                 its buttons are drawn
+         * postcondition: A menu is drawn      
          */
-        void mainMenu();
-        /*
-         * description: Displays the pause menu and its buttons
-         * return: void
-         * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The pause menu, including the menu banner and
-         *                 its buttons are drawn
-         */
-        void outputPauseMenu();
-        /*
-         * description: Displays the help menu and its buttons
-         * return: void
-         * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The help menu, including the menu banner,
-         *                 the help text, its buttons are drawn
-         */
-        void outputHelpMenu();
-        /*
-         * description: Draws the header that appears on the menus: Game title,
-         *              GCC and hexagon designs.
-         * return: void
-         * precondition: a plotter object exists, output mode is SDL
-         * postcondition: The header is drawn        
-         */
-        void outputMenuHeader();
+        void outputMenu(Player winner = NONE);
+        
         /*
          * description: Draws the board of hexagons including the cell owners
          * return: void

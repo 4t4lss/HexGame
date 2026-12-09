@@ -66,6 +66,36 @@ bool SDLInput::getMove(Move& move) {
     return moveExists;
 }
 
+size_t SDLInput::getInstruction() {
+    bool clickExists = wm->mouseClick();
+    size_t returnCode = 0;
+
+    if(clickExists){
+        std::vector<button>* buttons;
+        switch (wm->getScene()) {
+            case PAUSE_MENU:
+                buttons = &wm->pauseButtons;
+                break;
+            case RESULTS_SCREEN:
+                buttons = &wm->resultsButtons;
+                break;
+            case HELP_SCREEN:
+                buttons = &wm->helpButtons;
+                break;
+            default:
+                break;
+
+        }
+        point click = wm->getMouseClick();
+        for(button b : *buttons) {
+            if(b.clickInside(click)) {
+                returnCode = b.getReturnCode();
+            }
+        }
+    }
+    return returnCode;
+}
+
 size_t SDLInput::getBoardSize() {
     bool clickExists = wm->mouseClick();
     size_t returnCode = 0;

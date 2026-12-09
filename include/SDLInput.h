@@ -45,6 +45,7 @@ class SDLInput : public InputInterface {
          * postcondition:                                                   
          */
         size_t getBoardSize();
+        size_t getInstruction();
         bool isRunning();
 };
 

@@ -42,6 +42,10 @@ class WindowManager : public SDL_Plotter {
         int CELL_RADIUS;
         int BOARD_SIZE;
         std::vector<button> mainMenuButtons;
+        std::vector<button> gameButtons;
+        std::vector<button> pauseButtons;
+        std::vector<button> resultsButtons;
+        std::vector<button> helpButtons;
 
         static const int CENTERX = WIDTH/2;
         static const int CENTERY = HEIGHT/2;
