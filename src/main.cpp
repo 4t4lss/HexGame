@@ -42,7 +42,7 @@
 
 bool testMode;
 
-void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm);
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm, Move& move);
 void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 
 int main(int argc, char* argv[]) {
@@ -73,9 +73,10 @@ int main(int argc, char* argv[]) {
         game.newGame(input->getBoardSize());
     }
 
+    Move move;
     while(input->isRunning()) { //While the window is open
         if(testMode) {
-            hexGame(input,output,game,wm);
+            hexGame(input,output,game,wm,move);
         }
         else {
             switch (wm->getScene()) {
@@ -83,7 +84,7 @@ int main(int argc, char* argv[]) {
                     mainMenu(input,casted,game,wm);
                     break;
                 case HEX_BOARD:
-                    hexGame(input,output,game,wm);
+                    hexGame(input,output,game,wm,move);
                     break;
                 case HELP_SCREEN:
                 case PAUSE_MENU:
@@ -99,9 +100,8 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
-void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm) {
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm, Move& move) {
     //User Input
-    Move move;
     bool moveExists = input->getMove(move);
     if(moveExists) {
         if(!testMode){

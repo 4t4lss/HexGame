@@ -22,6 +22,7 @@
 class SDLOutput : public OutputInterface {
     private:
         Player prevPlayer = NONE;
+        const size_t ERR_MSG_LENGTH = 20;
         WindowManager* wm;
         /*
          * description: Redraws one cell without affecting rest of board

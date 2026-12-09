@@ -256,9 +256,6 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         drawWord(currCol, point(30,30), 10, plrWord);
     }
     if(lastMove.valid) {
-
-        prevPlayer = gl.getCurrentPlayer();
-
         if (gl.getWinner() == 1) {
             plrWord = "Player 1 WINS!";
             currCol = wm->PLAYER1_COLOR;
@@ -269,8 +266,15 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         }
         Move previous = gl.getPreviousValidMove();
         drawWord(currCol, point(30,30), 10, plrWord);
+        drawWord(wm->NOPLAYER_COLOR, point(30,wm->HEIGHT-30), 10, std::string(ERR_MSG_LENGTH, ' '));
         drawCell(previous.c.row,previous.c.col,previous.p,wm->BORDER_COLOR);
         drawCell(lastMove.c.row,lastMove.c.col,lastMove.p,wm->LAST_MOVE_BORDER_COLOR);
+    }
+
+    std::string errmsg = lastMove.result;
+    if(errmsg != "ACCEPTED") {
+        errmsg = errmsg + std::string(ERR_MSG_LENGTH-errmsg.size(), ' ');
+        drawWord(wm->NOPLAYER_COLOR, point(30,wm->HEIGHT-30), 10, errmsg);
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
