@@ -16,6 +16,13 @@ bool operator==(const color& lhs, const color& rhs) {
         lhs.B == rhs.B; 
 }
 
+bool operator!=(const size_t& lhs, const color& rhs) {
+    return lhs!=
+        static_cast<Uint32>(RED_SHIFT * rhs.R +
+                GREEN_SHIFT * rhs.G +
+                BLUE_SHIFT * rhs.B);
+}
+
 void SDLOutput::clearText() {
     for (size_t y = 10; y < 50; ++y) {
         for (size_t x = 10; x < 270; ++x) {
@@ -109,6 +116,7 @@ void SDLOutput::drawWord(color col, point startPos, int size, std::string word,b
 
 void SDLOutput::drawHexagon(const point& pos, const color& borderColor,
         const color& fillColor, const int& radius) {
+    fillHexagon(fillColor, pos, radius);
     for(int i = 0; i < 6; i++) {
         point pos1(pos.x + cos(i * PI / 3) * radius,
                 pos.y + sin(i * PI / 3) * radius);
@@ -116,7 +124,6 @@ void SDLOutput::drawHexagon(const point& pos, const color& borderColor,
                 pos.y + sin((i+1) * PI / 3) * radius);
         drawLine(pos1, pos2, borderColor, 2);
     }
-    fillHexagon(fillColor, pos, radius);
 
 }
 
@@ -126,7 +133,7 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
             if (abs(y) <= -1 * sqrt(3) * (abs(x) - radius) &&
                     abs(y) <= radius * sqrt(3) / 2) {
                 size_t colorCheck = wm->getColor(x + pos.x, y + pos.y);
-                if (colorCheck != 0) {
+                if (colorCheck != wm->BORDER_COLOR) {
                     wm->plotPixel(x + pos.x, y + pos.y, fillColor);
                 }
             }
