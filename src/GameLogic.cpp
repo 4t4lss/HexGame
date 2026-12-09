@@ -190,3 +190,16 @@ size_t GameLogic::getGameStatus() const {
 int GameLogic::getTimer() const {
     return timer;
 }
+
+Move GameLogic::getPreviousValidMove() const {
+    Move previous;
+    if(validMoveHistory.size()>=2) {
+        previous = validMoveHistory[validMoveHistory.size()-2];
+    }
+    else {
+        previous.c.row = 0;
+        previous.c.col = 0;
+        previous.p = NONE;
+    }
+    return previous;
+}

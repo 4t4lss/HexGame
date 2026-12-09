@@ -29,7 +29,7 @@ class SDLOutput : public OutputInterface {
          * precondition: A board and windowmanager exist, the cell is in bounds
          * postcondition: The cell is redrawn with the player colour
          */
-        void drawCell(int row, int col, int p);
+        void drawCell(int row, int col, int p, color borderColor);
         /*
          * description: Uses plotter to draw a line from pos1 to pos2
          *              size is the line's thickness and color is its colour

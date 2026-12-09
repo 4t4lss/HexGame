@@ -134,7 +134,7 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
     }
 }
 
-void SDLOutput::drawCell(int row, int col, int p) {
+void SDLOutput::drawCell(int row, int col, int p, color borderColor) {
     int posX = (3 * row + 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
         + wm->CENTERX - 3*wm->CELL_RADIUS*(wm->BOARD_SIZE-1)/2;  //Center on Screen
     int posY = SQRT_3 * (row - col) * wm->CELL_RADIUS / 2 //Matrix Transformation
@@ -151,7 +151,7 @@ void SDLOutput::drawCell(int row, int col, int p) {
         cellCol = wm->PLAYER2_COLOR;
     }
 
-    drawHexagon(pos, wm->BORDER_COLOR, cellCol, wm->CELL_RADIUS);  
+    drawHexagon(pos, borderColor, cellCol, wm->CELL_RADIUS);  
 }
 
 
@@ -177,7 +177,8 @@ void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, 
 
 }
 
-SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{}
+SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
+}
 
 SDLOutput::~SDLOutput(){}
 
@@ -266,8 +267,10 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
             plrWord = "Player 2 WINS!";
             currCol = wm->PLAYER2_COLOR;
         }
+        Move previous = gl.getPreviousValidMove();
         drawWord(currCol, point(30,30), 10, plrWord);
-        drawCell(lastMove.c.row,lastMove.c.col,lastMove.p);
+        drawCell(previous.c.row,previous.c.col,previous.p,wm->BORDER_COLOR);
+        drawCell(lastMove.c.row,lastMove.c.col,lastMove.p,wm->LAST_MOVE_BORDER_COLOR);
     }
 
     drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
@@ -302,8 +305,7 @@ void SDLOutput::outputHexBoard(const GameLogic& gl) {
     for (int c = 0; c < size; ++c) {
         for (int r = 0; r < size; ++r) {
             int p = gl.getCellOwner(r,c);
-            drawCell(r,c,p);
+            drawCell(r,c,p,wm->BORDER_COLOR);
         }
     }
-
 }

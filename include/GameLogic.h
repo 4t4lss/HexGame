@@ -23,6 +23,7 @@ class GameLogic {
         size_t turnNumber;
         Player winner;
         std::vector<Move> validMoveHistory;
+        Move previousValidMove;
         int timer;
         int msPerMove;
 
@@ -167,6 +168,14 @@ class GameLogic {
          * postcondition: none
          */
         int getTimer() const;
+
+        /*
+         * description: Returns the valid move history
+         * return: stack of valid moves by reference
+         * precondition: the GameLogic object exists
+         * postcondition: none
+         */
+        Move getPreviousValidMove() const;
 
 
 };

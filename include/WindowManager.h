@@ -36,6 +36,7 @@ class WindowManager : public SDL_Plotter {
         const color NOPLAYER_COLOR{180,180,180};
         const color BACKGROUND_COLOR{255,255,255};
         const color BORDER_COLOR{0,0,0};
+        const color LAST_MOVE_BORDER_COLOR{255,255,255};
         const float BOARD_SIZE_SCALE = 0.9;
         const int BOARD_VERTICAL_SHIFT  = 0;
         int CELL_RADIUS;
