@@ -100,7 +100,7 @@ bool GameLogic::validateMove(Move& mov) {
         mov.result = oss.str();
     }
     //If the cell is already occupied, unless it's the first move (Swap Rule)
-    else if (board.find(mov.c) != board.end() && getTurnNumber() != 1){
+    else if (board.find(mov.c) != board.end() && getTurnNumber() != 2){
         mov.valid = false;
         mov.result = "Cell already taken";
     }
