@@ -80,16 +80,16 @@ GameLogic::GameLogic(int timePerMove):
 {}
 
 bool GameLogic::validateMove(Move& mov) {
+    //Check if the game is already won
+    if (winner != NONE){
+        mov.valid = false;
+        mov.result = "Game already won";
+    }
     //Check if out of bounds
-    if(mov.c.row < 0 || mov.c.row >= boardSize ||
+    else if(mov.c.row < 0 || mov.c.row >= boardSize ||
             mov.c.col < 0 || mov.c.col >= boardSize) {
         mov.valid = false;
         mov.result = "Out of Bounds";
-    }
-    //Check if the game is already won
-    else if (winner != NONE){
-        mov.valid = false;
-        mov.result = "Game already won";
     }
     //If the move is not the correct player
     else if(mov.p != currentPlayer) {
