@@ -22,7 +22,7 @@
 class SDLOutput : public OutputInterface {
     private:
         Player prevPlayer = NONE;
-        Scene lastScene = BLANK;
+        Scene lastScene = HEX_BOARD;
         WindowManager* wm;
         /*
          * description: Redraws one cell without affecting rest of board

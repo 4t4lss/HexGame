@@ -216,6 +216,7 @@ void SDLOutput::outputMenu(Player winner){
 
         // Output the buttons
         outputMenuButtons();
+        lastScene = wm->getScene();
     }
     
     wm->update();
@@ -229,8 +230,11 @@ void SDLOutput::outputMenuButtons(){
     if(scene == MAIN_MENU){
         buttons = &wm->mainMenuButtons;
     }
-    else if(scene == PAUSE_MENU || scene == RESULTS_SCREEN){
-        buttons = &wm->pauseWinButtons;
+    else if(scene == PAUSE_MENU){
+        buttons = &wm->pauseButtons;
+    }
+    else if(scene == RESULTS_SCREEN){
+        buttons = &wm->resultsButtons;
     }
     else if(scene == HELP_SCREEN){
         buttons = &wm->helpButtons;
@@ -267,11 +271,6 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     color currCol;
     std::string plrWord;
     
-    if(lastScene != HEX_BOARD){
-        outputMenuButtons();
-        lastScene = HEX_BOARD;
-    }
-    
     if(gl.getCurrentPlayer() != prevPlayer) {
         if (gl.getCurrentPlayer() == 1) {
             currCol = wm->PLAYER1_COLOR;
@@ -294,10 +293,12 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         if (gl.getWinner() == 1) {
             plrWord = "Player 1 WINS!";
             currCol = wm->PLAYER1_COLOR;
+            wm->changeScene(RESULTS_SCREEN);
         }
         else if (gl.getWinner() == 2) {
             plrWord = "Player 2 WINS!";
             currCol = wm->PLAYER2_COLOR;
+            wm->changeScene(RESULTS_SCREEN);
         }
         drawWord(currCol, point(30,30), 10, plrWord);
         drawCell(lastMove.c.row,lastMove.c.col,lastMove.p);
@@ -313,6 +314,9 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
     wm->clear();
+    
+    outputMenuButtons();
+    lastScene = HEX_BOARD;
 
     int radius = wm->CELL_RADIUS;
     int size = gl.getBoardSize();

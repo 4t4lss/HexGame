@@ -1,6 +1,14 @@
 #include "SDL_Plotter.h"
 #include <string>
 
+enum instructions : size_t{
+    QUIT = 1,
+    HELP = 2,
+    PAUSE = 3,
+    GO_TO_MAIN_MENU = 4,
+    RESTART = 5
+};
+
 class button {
     private:
         int l;

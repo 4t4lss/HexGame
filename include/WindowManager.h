@@ -20,7 +20,7 @@
 #define PI 3.1415926535
 
 enum Scene : char {MAIN_MENU, HEX_BOARD, HELP_SCREEN,
-    PAUSE_MENU, RESULTS_SCREEN, BLANK};
+    PAUSE_MENU, RESULTS_SCREEN};
 
 class WindowManager : public SDL_Plotter {
     private:
@@ -42,7 +42,8 @@ class WindowManager : public SDL_Plotter {
         int BOARD_SIZE;
         std::vector<button> mainMenuButtons;
         std::vector<button> gameButtons;
-        std::vector<button> pauseWinButtons;
+        std::vector<button> pauseButtons;
+        std::vector<button> resultsButtons;
         std::vector<button> helpButtons;
 
         static const int CENTERX = WIDTH/2;
