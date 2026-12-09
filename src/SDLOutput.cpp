@@ -294,19 +294,22 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     if(lastMove.valid) {
         if (gl.getWinner() == 1) {
             plrWord = "Player 1 WINS!";
-            currCol = wm->PLAYER1_COLOR;
-            wm->changeScene(RESULTS_SCREEN);
         }
         else if (gl.getWinner() == 2) {
             plrWord = "Player 2 WINS!";
-            currCol = wm->PLAYER2_COLOR;
-            wm->changeScene(RESULTS_SCREEN);
         }
         Move previous = gl.getPreviousValidMove();
         drawWord(currCol, point(30,30), 10, plrWord);
         drawWord(wm->NOPLAYER_COLOR, point(30,wm->HEIGHT-30), 10, std::string(ERR_MSG_LENGTH, ' '));
         drawCell(previous.c.row,previous.c.col,previous.p,wm->BORDER_COLOR);
         drawCell(lastMove.c.row,lastMove.c.col,lastMove.p,wm->LAST_MOVE_BORDER_COLOR);
+
+        if(gl.getWinner() != 0) {
+            currCol = wm->PLAYER2_COLOR;
+            wm->changeScene(RESULTS_SCREEN);
+            wm->update();
+            wm->Sleep(1500);
+        }
     }
 
     std::string errmsg = lastMove.result;
