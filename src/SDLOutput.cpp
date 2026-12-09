@@ -135,10 +135,10 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
 }
 
 void SDLOutput::drawCell(int row, int col, int p) {
-    int posX = (3 * row - 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-        + wm->CENTERX;  //Center on Screen
-    int posY = SQRT_3 * (row + col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-        + wm->CENTERY - wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Center
+    int posX = (3 * row + 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERX - 3*wm->CELL_RADIUS*(wm->BOARD_SIZE-1)/2;  //Center on Screen
+    int posY = SQRT_3 * (row - col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERY; //Center
     point pos(posX, posY);
     color cellCol;
     if (p == 0) {

@@ -13,8 +13,8 @@ void GameLogic::pushAdjacent(const Cell& center, std::queue<Cell>& list,
         std::set<Cell>& visited, const Player p) {
     int i = center.row, j = center.col;
     //Generates a list of all adjacent Cells
-    Cell adj[] = {Cell(i+1, j+1), Cell(i+1, j), Cell(i, j+1),
-        Cell(i, j-1), Cell(i-1, j), Cell(i-1, j-1)};
+    Cell adj[] = {Cell(i-1, j+1), Cell(i+1, j), Cell(i, j+1),
+        Cell(i, j-1), Cell(i-1, j), Cell(i+1, j-1)};
 
     //Checks Every Adjacent Cell
     for(Cell c : adj) {

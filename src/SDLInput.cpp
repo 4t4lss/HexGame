@@ -28,30 +28,30 @@ bool SDLInput::getMove(Move& move) {
 
         //std::cout << "(" << click.x << "," << click.y << ")->";
 
-        click.x = click.x - wm->CENTERX; //Undo centering
-        click.y = click.y - wm->CENTERY +
-            wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Undo centering
+        click.x = click.x - wm->CENTERX +
+            wm->CELL_RADIUS*3*(wm->BOARD_SIZE-1)/2; //Undo centering
+        click.y = click.y - wm->CENTERY; //Undo centering
 
         //std::cout << "(" << click.x << "," << click.y << ")->";
 
         //Inverse Matrix Tranformations
         tx = (click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS);
-        ty = (-click.x + SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS);
+        ty = (click.x - SQRT_3 * click.y) / (3.0 * wm->CELL_RADIUS);
 
         row = static_cast<int>(tx+0.5);
         col = static_cast<int>(ty+0.5);
 
         //Checking Corners
-        float ct = 2*(tx-row) - (ty-col);
-        float cb = (tx-row) - 2*(ty-col);
+        float ct = 2*(tx-row) + (ty-col);
+        float cb = (tx-row) + 2*(ty-col);
 
         if(fabs(ct) > 1 || fabs(cb) > 1) {
             if(ct<0) {
                 if(ct<cb) row = row-1;
-                else col = col +1;
+                else col = col - 1;
             }
             else {
-                if(ct<cb) col = col-1;
+                if(ct<cb) col = col+1;
                 else row = row+1;
             }
         }
