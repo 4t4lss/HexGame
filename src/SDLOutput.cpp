@@ -213,9 +213,8 @@ void SDLOutput::outputMenu(Player winner){
             if (wm->getScene() == HELP_SCREEN) {
                 drawWord(color(0, 0, 0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
                 drawWord(color(0, 0, 0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
-                drawWord(color(0, 0, 0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
-                drawWord(color(0, 0, 0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
-                drawWord(color(0, 0, 0), point(wm->CENTERX, 730), 10, "tiles.", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 590), 10, " on the board. Connect your two ends", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 660), 10, " of the board with your tiles to win.", true);
             }
         }
 
