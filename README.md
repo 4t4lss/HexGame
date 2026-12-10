@@ -115,7 +115,7 @@ Playing this game is just like playing ordinary hex.\
 - The rest of the controls are simple buttons with labels of what the button does. 
 ### Known limitations
 
- There are no known limitations >:)
+ There are no limitations >:)
 
 ---
 
