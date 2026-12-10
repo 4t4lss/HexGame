@@ -83,7 +83,7 @@ cmake --build --preset linux
 
 Windows:
 ```bash
-.build\hexLauncher
+.\build\hexLauncher
 ```
 
 Linux and Mac:
@@ -95,7 +95,7 @@ build/hexLauncher
 
 Windows:
 ```bash
-Get-Content testCases\hex_sample_input.txt | build\hexLauncher --test > build\actualOutput.txt
+Get-Content .\testCases\hex_sample_input.txt | .\build\hexLauncher --test > .\build\actualOutput.txt
 ```
 
 Linux and Mac:
