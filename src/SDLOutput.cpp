@@ -327,6 +327,7 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
     wm->clear();
+    prevPlayer = NONE;
     
     outputMenuButtons();
     lastScene = HEX_BOARD;
