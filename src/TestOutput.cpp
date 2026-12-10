@@ -1,5 +1,5 @@
 /*
- * Author: Shawn Douglas
+ * Author: Shawn Douglas, Andres Cardenas
  * Assignment Title: Test Output
  * Assignment Description: implements TestOutput.h
  * given test input data

@@ -1,5 +1,5 @@
 /*
- * Author: Sam D'Agostino
+ * Author: Sam D'Agostino, Andres Cardenas, Shawn Douglas
  * Assignment Title: SDL Input
  * Assignment Description: Implements SDLOutput.h
  * Due Date: 12/04/2026

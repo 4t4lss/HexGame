@@ -110,7 +110,7 @@ build/hexLauncher --test < testCases/hex_sample_input.txt > build/actualOutput.t
 
 ### Input controls
 
-Playing this game is just like playing ordinary hex.\
+Playing this game is just like playing ordinary hex.  
 - In order to place a move on the grid, the player must click on the intended cell on their turn. 
 - The rest of the controls are simple buttons with labels of what the button does. 
 ### Known limitations
