@@ -42,8 +42,12 @@
 
 bool testMode;
 
-void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm);
-void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm, Move& move);
+void mainMenu(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void resultsScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void pauseScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void helpScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
+void gameButtons(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm);
 
 int main(int argc, char* argv[]) {
     //Data Abstraction
@@ -51,7 +55,8 @@ int main(int argc, char* argv[]) {
     OutputInterface* output;
     WindowManager* wm = nullptr;
     int msPerMove = 0;
-    SDLOutput* casted;
+    SDLOutput* sdlOut;
+    SDLInput* sdlIn;
     if(argc > 1) {
         input = new TestInput();
         output = new TestOutput(std::cout);
@@ -61,10 +66,11 @@ int main(int argc, char* argv[]) {
         wm = new WindowManager();
         input = new SDLInput(wm);
         output = new SDLOutput(wm);
-        msPerMove = 10000;
+        msPerMove = 15000;
         testMode = false;
         wm->changeScene(MAIN_MENU);
-        casted = dynamic_cast<SDLOutput*>(output);
+        sdlOut = dynamic_cast<SDLOutput*>(output);
+        sdlIn = dynamic_cast<SDLInput*>(input);
     }
 
     GameLogic game(msPerMove);
@@ -73,21 +79,28 @@ int main(int argc, char* argv[]) {
         game.newGame(input->getBoardSize());
     }
 
+    Move move;
     while(input->isRunning()) { //While the window is open
         if(testMode) {
-            hexGame(input,output,game,wm);
+            hexGame(input,output,game,wm,move);
         }
         else {
             switch (wm->getScene()) {
-                case MAIN_MENU:
-                    mainMenu(input,casted,game,wm);
-                    break;
                 case HEX_BOARD:
-                    hexGame(input,output,game,wm);
+                    gameButtons(sdlIn,sdlOut,game,wm);
+                    hexGame(input,output,game,wm,move);
+                    break;
+                case MAIN_MENU:
+                    mainMenu(sdlIn,sdlOut,game,wm);
+                    break;
+                case RESULTS_SCREEN:
+                    resultsScreen(sdlIn,sdlOut,game,wm);
                     break;
                 case HELP_SCREEN:
+                    helpScreen(sdlIn,sdlOut,game,wm);
+                    break;
                 case PAUSE_MENU:
-                case RESULTS_SCREEN:
+                    pauseScreen(sdlIn,sdlOut,game,wm);
                     break;
             }
         }
@@ -99,9 +112,8 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
-void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm) {
+void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, WindowManager* wm, Move& move) {
     //User Input
-    Move move;
     bool moveExists = input->getMove(move);
     if(moveExists) {
         if(!testMode){
@@ -124,18 +136,71 @@ void hexGame(InputInterface* input, OutputInterface* output, GameLogic& game, Wi
     output->output(game, move);
 }
 
-void mainMenu(InputInterface* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
-    output->mainMenu();
+void mainMenu(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    output->outputMenu();
 
     size_t boardSize = input->getBoardSize();
 
-    if(boardSize >= 5) {
+    if(boardSize == QUIT) {
+        wm->setQuit(true);
+    }
+    else if(boardSize >= 5) {
+        wm->changeScene(HEX_BOARD);
         game.newGame(boardSize);
         wm->newSize(boardSize);
         output->outputHexBoard(game);
-        wm->changeScene(HEX_BOARD);
     }
-    if(boardSize == 1) {
+}
+
+void resultsScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    output->outputMenu(game.getWinner());
+
+    size_t instruction = input->getInstruction();
+    if(instruction == QUIT) {
         wm->setQuit(true);
     }
+    else if(instruction == RESTART) { 
+        wm->changeScene(HEX_BOARD);
+        game.newGame(game.getBoardSize());
+        output->outputHexBoard(game);
+    }
+    else if(instruction == GO_TO_MAIN_MENU) {
+        wm->changeScene(MAIN_MENU);
+    }
+}
+
+void gameButtons(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    output->outputMenu();
+
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE) { 
+        wm->changeScene(PAUSE_MENU);
+        std::cout << "In switch for game buttons\n";
+    }
+    else if(instruction == HELP) {
+        wm->changeScene(HELP_SCREEN);
+    }
+}
+
+void helpScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE){
+        wm->changeScene(HEX_BOARD);
+        output->outputHexBoard(game);
+    }
+    output->outputMenu();
+}
+
+void pauseScreen(SDLInput* input, SDLOutput* output, GameLogic& game, WindowManager* wm) {
+    size_t instruction = input->getInstruction();
+    if(instruction == PAUSE){
+        wm->changeScene(HEX_BOARD);
+        output->outputHexBoard(game);
+    }else if(instruction == GO_TO_MAIN_MENU){
+        wm->changeScene(MAIN_MENU);
+    }else if(instruction == QUIT){
+        wm->setQuit(true);
+    }
+
+    output->outputMenu();
 }

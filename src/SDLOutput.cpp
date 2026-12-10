@@ -16,6 +16,13 @@ bool operator==(const color& lhs, const color& rhs) {
         lhs.B == rhs.B; 
 }
 
+bool operator!=(const size_t& lhs, const color& rhs) {
+    return lhs!=
+        static_cast<Uint32>(RED_SHIFT * rhs.R +
+                GREEN_SHIFT * rhs.G +
+                BLUE_SHIFT * rhs.B);
+}
+
 void SDLOutput::clearText() {
     for (size_t y = 10; y < 50; ++y) {
         for (size_t x = 10; x < 270; ++x) {
@@ -109,6 +116,7 @@ void SDLOutput::drawWord(color col, point startPos, int size, std::string word,b
 
 void SDLOutput::drawHexagon(const point& pos, const color& borderColor,
         const color& fillColor, const int& radius) {
+    fillHexagon(fillColor, pos, radius);
     for(int i = 0; i < 6; i++) {
         point pos1(pos.x + cos(i * PI / 3) * radius,
                 pos.y + sin(i * PI / 3) * radius);
@@ -116,7 +124,6 @@ void SDLOutput::drawHexagon(const point& pos, const color& borderColor,
                 pos.y + sin((i+1) * PI / 3) * radius);
         drawLine(pos1, pos2, borderColor, 2);
     }
-    fillHexagon(fillColor, pos, radius);
 
 }
 
@@ -126,7 +133,7 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
             if (abs(y) <= -1 * sqrt(3) * (abs(x) - radius) &&
                     abs(y) <= radius * sqrt(3) / 2) {
                 size_t colorCheck = wm->getColor(x + pos.x, y + pos.y);
-                if (colorCheck != 0) {
+                if (colorCheck != wm->BORDER_COLOR) {
                     wm->plotPixel(x + pos.x, y + pos.y, fillColor);
                 }
             }
@@ -134,11 +141,11 @@ void SDLOutput::fillHexagon(color fillColor, point pos, int radius) {
     }
 }
 
-void SDLOutput::drawCell(int row, int col, int p) {
-    int posX = (3 * row - 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-        + wm->CENTERX;  //Center on Screen
-    int posY = SQRT_3 * (row + col) * wm->CELL_RADIUS / 2 //Matrix Transformation
-        + wm->CENTERY - wm->CELL_RADIUS*SQRT_3*(wm->BOARD_SIZE-1)/2; //Center
+void SDLOutput::drawCell(int row, int col, int p, color borderColor) {
+    int posX = (3 * row + 3 * col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERX - 3*wm->CELL_RADIUS*(wm->BOARD_SIZE-1)/2;  //Center on Screen
+    int posY = SQRT_3 * (row - col) * wm->CELL_RADIUS / 2 //Matrix Transformation
+        + wm->CENTERY; //Center
     point pos(posX, posY);
     color cellCol;
     if (p == 0) {
@@ -151,7 +158,7 @@ void SDLOutput::drawCell(int row, int col, int p) {
         cellCol = wm->PLAYER2_COLOR;
     }
 
-    drawHexagon(pos, wm->BORDER_COLOR, cellCol, wm->CELL_RADIUS);  
+    drawHexagon(pos, borderColor, cellCol, wm->CELL_RADIUS);  
 }
 
 
@@ -177,59 +184,89 @@ void SDLOutput::makeBox(point pos, color col, color outlineColor, int l, int w, 
 
 }
 
-SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{}
+SDLOutput::SDLOutput (WindowManager* wm) : wm{wm}{
+}
 
 SDLOutput::~SDLOutput(){}
 
-void drawButtons(std::vector<button> buttons){
+void SDLOutput::outputMenu(Player winner){
+    if (wm->getScene() != lastScene){
+        wm->clear();
+        // Display the win screen
+        if (wm->getScene() == RESULTS_SCREEN) {
+            color winColor = (winner == PLAYER1) ? wm->PLAYER1_COLOR : wm->PLAYER2_COLOR;
+            std::string winTitle = (winner == PLAYER1) ? "Player 1" : "Player 2";
+            drawWord(winColor, point(wm->CENTERX, 135), 40, winTitle, true);
+            drawWord(winColor, point(wm->CENTERX, 285), 40, "Wins!", true);
+        }
+        else if (wm->getScene() != HEX_BOARD) {
+            // Output the menu header
+            const int r = 75;
+            drawWord(wm->PLAYER1_COLOR, point(496, 160), 48, "HEX");
+            drawWord(wm->NOPLAYER_COLOR, point(380, 270), 18, "Made by GCC");
+            drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+            drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
+            drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
+            drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
 
+            // Write the help text if the scene is the help screen
+            if (wm->getScene() == HELP_SCREEN) {
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
+                drawWord(color(0, 0, 0), point(wm->CENTERX, 730), 10, "tiles.", true);
+            }
+        }
+
+        // Output the buttons
+        outputMenuButtons();
+        lastScene = wm->getScene();
+    }
+    
+    wm->update();
+    wm->Sleep(wm->MSPF);
 }
 
-void SDLOutput::mainMenu() {
-    outputMenuHeader();
-    for (button currB : wm->mainMenuButtons) {
-        //std::cout << currB.getText() << '\n';
+void SDLOutput::outputMenuButtons(){
+    const std::vector<button> *buttons = &wm->gameButtons;
+    switch (wm->getScene()) {
+        case MAIN_MENU:
+            buttons = &wm->mainMenuButtons;
+            break;
+        case PAUSE_MENU:
+            buttons = &wm->pauseButtons;
+            break;
+        case RESULTS_SCREEN:
+            buttons = &wm->resultsButtons;
+            break;
+        case HELP_SCREEN:
+            buttons = &wm->helpButtons;
+            break;
+        case HEX_BOARD:
+            buttons = &wm->gameButtons;
+            break;
+    }
+
+    for (button currB : *buttons) {
+        // std::cout << currB.getText() << '\n';
         makeBox(currB.getPosition(), currB.getBodyColor(), currB.getBorderColor(),
                 currB.getLength(), currB.getWidth(), currB.getBorderThickness());
         if (currB.getText().length() > 0) {
             int wordSize = currB.getWidth() * 0.2;
-            //8 is the word spacing below
-            int wordSizeLength =  (currB.getText().length()-1)*(wordSize+8/2) * 2;
+            // 8 is the word spacing below
+            int wordSizeLength = (currB.getText().length() - 1) * (wordSize + 8 / 2) * 2;
             if (wordSizeLength > (currB.getLength() * 0.95)) {
                 int newWordSize = ((currB.getLength()) / (currB.getText().length() - 1)) - 8;
                 wordSize = newWordSize;
             }
 
             drawWord(currB.getBorderColor(), currB.getPosition(), wordSize, currB.getText(), true, false);
-
         }
     }
-
-    wm->update();
 }
 
-void SDLOutput::outputPauseMenu() {
-    outputMenuHeader();
-}
 
-void SDLOutput::outputHelpMenu() {
-    outputMenuHeader();
-    drawWord(color(0,0,0), point(wm->CENTERX, 450), 10, "How to play: Click to place tiles.", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 520), 10, "Take turns placing tiles anywhere", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 590), 10, " on the board. To win, connect your", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 660), 10, "two ends of the board with your", true);
-    drawWord(color(0,0,0), point(wm->CENTERX, 730), 10, "tiles.", true);
-}
-
-void SDLOutput::outputMenuHeader(){
-    const int r = 75;
-    drawWord(wm->PLAYER1_COLOR, point(496,160), 48, "HEX");
-    drawWord(wm->NOPLAYER_COLOR, point(380,270), 18, "Made by GCC");
-    drawHexagon(point(115, 150), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
-    drawHexagon(point(245, 255), wm->PLAYER1_COLOR, wm->PLAYER1_COLOR, r);
-    drawHexagon(point(955, 255), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
-    drawHexagon(point(1085, 150), wm->PLAYER2_COLOR, wm->PLAYER2_COLOR, r);
-}
 
 void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
     std::stringstream timerSS;
@@ -255,22 +292,33 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
         drawWord(currCol, point(30,30), 10, plrWord);
     }
     if(lastMove.valid) {
-
-        prevPlayer = gl.getCurrentPlayer();
-
         if (gl.getWinner() == 1) {
             plrWord = "Player 1 WINS!";
-            currCol = wm->PLAYER1_COLOR;
         }
         else if (gl.getWinner() == 2) {
             plrWord = "Player 2 WINS!";
-            currCol = wm->PLAYER2_COLOR;
         }
+        Move previous = gl.getPreviousValidMove();
         drawWord(currCol, point(30,30), 10, plrWord);
-        drawCell(lastMove.c.row,lastMove.c.col,lastMove.p);
+        drawWord(wm->NOPLAYER_COLOR, point(30,wm->HEIGHT-30), 10, std::string(ERR_MSG_LENGTH, ' '));
+        drawCell(previous.c.row,previous.c.col,previous.p,wm->BORDER_COLOR);
+        drawCell(lastMove.c.row,lastMove.c.col,lastMove.p,wm->LAST_MOVE_BORDER_COLOR);
+
+        if(gl.getWinner() != 0) {
+            currCol = wm->PLAYER2_COLOR;
+            wm->changeScene(RESULTS_SCREEN);
+            wm->update();
+            wm->Sleep(1500);
+        }
     }
 
-    drawWord(wm->NOPLAYER_COLOR, point(700,30), 10, timerSS.str());
+    std::string errmsg = lastMove.result;
+    if(errmsg != "ACCEPTED") {
+        errmsg = errmsg + std::string(ERR_MSG_LENGTH-errmsg.size(), ' ');
+        drawWord(wm->NOPLAYER_COLOR, point(30,wm->HEIGHT-30), 10, errmsg);
+    }
+
+    drawWord(wm->NOPLAYER_COLOR, point(630,30), 10, timerSS.str());
 
     wm->update();
     wm->Sleep(wm->MSPF);
@@ -280,6 +328,9 @@ void SDLOutput::output(const GameLogic& gl, const Move& lastMove){
 void SDLOutput::outputHexBoard(const GameLogic& gl) {
 
     wm->clear();
+    
+    outputMenuButtons();
+    lastScene = HEX_BOARD;
 
     int radius = wm->CELL_RADIUS;
     int size = gl.getBoardSize();
@@ -302,8 +353,7 @@ void SDLOutput::outputHexBoard(const GameLogic& gl) {
     for (int c = 0; c < size; ++c) {
         for (int r = 0; r < size; ++r) {
             int p = gl.getCellOwner(r,c);
-            drawCell(r,c,p);
+            drawCell(r,c,p,wm->BORDER_COLOR);
         }
     }
-
 }

@@ -338,9 +338,31 @@ struct charPlotter {
                     pointPair(point(0,-1), point(0,-1))
                 };
                 break;
+            case '?':
+                this->points = {
+                    //pointPair(point(-1,0), point(-1,-1)),
+                    pointPair(point(-1,-1), point(1,-1)),
+                    pointPair(point(1,-1), point(1,0)),
+                    pointPair(point(1,0), point(0,0)),
+                    pointPair(point(0,1), point(0,1))
+                };
+                break;
+            case '#':
+                this->points = {
+                    pointPair(point(-1,-1), point(-1,1)),
+                    pointPair(point(1,-1), point(1,1))
+                };
+                break;
             default:
                 this->points = {pointPair(point(-1,1), point(1,1))};
                 break;
         }
     }
 };
+/*
+ * (-1,-1) ---- (0,-1) ---- (1,-1)
+ *    |           |            |
+ * (-1, 0) ---- (0, 0) ---- (1, 0)
+ *    |           |            |
+ * (-1, 1) ---- (0, 1) ---- (1, 1)
+*/

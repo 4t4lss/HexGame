@@ -13,8 +13,8 @@ void GameLogic::pushAdjacent(const Cell& center, std::queue<Cell>& list,
         std::set<Cell>& visited, const Player p) {
     int i = center.row, j = center.col;
     //Generates a list of all adjacent Cells
-    Cell adj[] = {Cell(i+1, j+1), Cell(i+1, j), Cell(i, j+1),
-        Cell(i, j-1), Cell(i-1, j), Cell(i-1, j-1)};
+    Cell adj[] = {Cell(i-1, j+1), Cell(i+1, j), Cell(i, j+1),
+        Cell(i, j-1), Cell(i-1, j), Cell(i+1, j-1)};
 
     //Checks Every Adjacent Cell
     for(Cell c : adj) {
@@ -80,16 +80,16 @@ GameLogic::GameLogic(int timePerMove):
 {}
 
 bool GameLogic::validateMove(Move& mov) {
+    //Check if the game is already won
+    if (winner != NONE){
+        mov.valid = false;
+        mov.result = "Game already won";
+    }
     //Check if out of bounds
-    if(mov.c.row < 0 || mov.c.row >= boardSize ||
+    else if(mov.c.row < 0 || mov.c.row >= boardSize ||
             mov.c.col < 0 || mov.c.col >= boardSize) {
         mov.valid = false;
         mov.result = "Out of Bounds";
-    }
-    //Check if the game is already won
-    else if (winner != NONE){
-        mov.valid = false;
-        mov.result = "Game already won";
     }
     //If the move is not the correct player
     else if(mov.p != currentPlayer) {
@@ -100,7 +100,7 @@ bool GameLogic::validateMove(Move& mov) {
         mov.result = oss.str();
     }
     //If the cell is already occupied, unless it's the first move (Swap Rule)
-    else if (board.find(mov.c) != board.end() && getTurnNumber() != 1){
+    else if (board.find(mov.c) != board.end() && getTurnNumber() != 2){
         mov.valid = false;
         mov.result = "Cell already taken";
     }
@@ -189,4 +189,17 @@ size_t GameLogic::getGameStatus() const {
 
 int GameLogic::getTimer() const {
     return timer;
+}
+
+Move GameLogic::getPreviousValidMove() const {
+    Move previous;
+    if(validMoveHistory.size()>=2) {
+        previous = validMoveHistory[validMoveHistory.size()-2];
+    }
+    else {
+        previous.c.row = 0;
+        previous.c.col = 0;
+        previous.p = NONE;
+    }
+    return previous;
 }
