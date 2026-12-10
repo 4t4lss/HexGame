@@ -224,7 +224,6 @@ void SDLOutput::outputMenu(Player winner){
     }
     
     wm->update();
-    wm->Sleep(wm->MSPF);
 }
 
 void SDLOutput::outputMenuButtons(){
